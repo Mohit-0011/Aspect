@@ -16,12 +16,11 @@ $dexDir = "$build\dex"
 $testClasses = "$build\test-classes"
 $out = "$root\out"
 $ks = "$root\aspect.jks"
-$ksPass = $env:ASPECT_KS_PASS
 
 if (-not (Test-Path $ks)) {
     throw "Missing keystore at $ks"
 }
-if ([string]::IsNullOrWhiteSpace($ksPass)) {
+if ([string]::IsNullOrWhiteSpace($env:ASPECT_KS_PASS)) {
     throw "Set ASPECT_KS_PASS environment variable to the keystore password."
 }
 
@@ -81,7 +80,7 @@ if ($LASTEXITCODE -ne 0) { throw "zipalign failed" }
 
 Write-Host '[6/6] Signing APK with apksigner...'
 $finalApk = "$out\Aspect.apk"
-& $apksigner sign --ks $ks --ks-key-alias aspect --ks-pass "pass:$ksPass" --key-pass "pass:$ksPass" --out $finalApk "$build\aligned.apk"
+& $apksigner sign --ks $ks --ks-key-alias aspect --ks-pass env:ASPECT_KS_PASS --key-pass env:ASPECT_KS_PASS --out $finalApk "$build\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw "apksigner failed" }
 & $apksigner verify --print-certs $finalApk
 if ($LASTEXITCODE -ne 0) { throw "apksigner verify failed" }

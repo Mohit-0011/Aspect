@@ -359,7 +359,6 @@ public final class YouTubePage extends LinearLayout {
     }
 
     private void applyChromeStyle() {
-        int tp = IgIcons.textPrimary(theme);
         boolean light = FeedStore.isLightTheme(theme);
         setBackground(LiquidGlass.ambientWallpaper(theme, glassLevel));
         setPadding(0, (!fullscreen && light) ? topInset : 0, 0, 0);

@@ -4,7 +4,7 @@ Local Android vertical and horizontal video player (`app.aspect.local`), built d
 
 ## Features
 - 4-pane spring pager: **Library** (Hero poster deck → collage, folders, playlists, continue watching), **Shorts** (vertical feed), **Wide** (16:9 YouTube-style player + gestures), **Settings**.
-- Two themes: Editorial Light (default) and Cinema Vault (dark).
+- Quick Light/Dark toggle between Editorial Light (default) and Cinema Vault (dark), plus 7 selectable themes in Settings.
 - `MediaCodec` + OpenGL ES 2.0 playback up to 4K60, optional 60fps frame blending, HD/saturation filter, persistent speed picker (`0.5×`–`2.0×`), pinch zoom + Fit/Cover.
 - Foreground background audio (`MediaPlaybackService` + `MediaSession` notification), Picture-in-Picture, `ACTION_VIEW` video intents, `.srt`/`.vtt` subtitles, audio track switcher, optional `MediaStore` scan.
 
