@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Aspect for Android</title><meta http-equiv="refresh" content="0;url=fdroid/repo/"><a href="fdroid/repo/">Get Aspect for Android</a></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspect · Offline video player for Android</title>
+<meta name="description" content="Swipe through portrait clips and watch widescreen videos offline. Try Aspect in your browser, see Android screenshots or install the full app.">
+<meta name="theme-color" content="#fff9f5">
+<meta property="og:title" content="Aspect · Offline video player for Android"><meta property="og:description" content="One player for vertical clips and widescreen videos. Try Aspect in your browser."><meta property="og:image" content="https://mohit-0011.github.io/Aspect/fdroid/repo/app.aspect.local/en-US/featureGraphic.png">
+<link rel="icon" href="img/aspect.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope.woff2">
+<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body id="top"><svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.6 9.48l1.85-3.22a.45.45 0 0 0-.78-.45l-1.88 3.25a11.5 11.5 0 0 0-9.58 0L5.33 5.81a.45.45 0 1 0-.78.45l1.86 3.22A10.9 10.9 0 0 0 1 18h22a10.9 10.9 0 0 0-5.4-8.52ZM7 15.1a.95.95 0 1 1 0-1.9.95.95 0 1 1 0 1.9Zm10 0a.95.95 0 1 1 0-1.9.95.95 0 1 1 0 1.9Z"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.4 5.9.4 12.3c0 5.12 3.33 9.46 7.95 11 .58.1.79-.25.79-.56v-2.18c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.7.08-.7 1.16.09 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.39.97.1-.76.4-1.26.73-1.56-2.58-.3-5.29-1.3-5.29-5.73 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.59.23 2.77.12 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.42-5.3 5.71.42.36.79 1.07.79 2.17v3.21c0 .31.21.67.79.56a11.61 11.61 0 0 0-3.65-22.6Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.4 4.9c0-1.9 1.5-2.7 3.1-1.8L21 10.4q1.9 1.6 0 3.2L8.5 20.9c-1.6.9-3.1.1-3.1-1.8Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="m5 5 10 7-10 7Z"/><path d="M19 5v14" stroke-width="2.7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="m2 2 20 20M2 8.5a16 16 0 0 1 3.8-2.6m4.8-1a16 16 0 0 1 11.4 3.6M5.3 12a11 11 0 0 1 4.1-2.3m5.1.1a11 11 0 0 1 4.2 2.2m-10.1 3.6a5 5 0 0 1 6.8 0M12 19h.01" /></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5Z"/><path d="m8.5 11.5 2.6 2.6 4.5-4.5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="3"/><path d="M6 4h12M8 11v5m0-2 4-3m-3 2 3 3m3-5v5m0-2 4-3m-3 2 3 3"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 18V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/><path d="M2 10h20"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></symbol>
+<symbol id="i-short" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-wide" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 16h4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 0 6 6m0-6-6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V6q0-3 3-3h8q2 0 2 1"/></symbol>
+</defs></svg>
+<a class="skip" href="#demo">Skip to the demo</a>
+<div class="sky">
+<header class="wrap"><a class="brand" href="#top"><img src="img/aspect.svg" width="43" height="43" alt="">Aspect</a>
+<nav id="links" aria-label="Main"><a href="#demo">Live demo</a><a href="#screenshots">Screenshots</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+<div class="end"><a href="https://github.com/Mohit-0011/Aspect" class="git" aria-label="Aspect on GitHub"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button></div>
+</header>
+<section class="hero wrap" aria-labelledby="intro">
+<div class="pitch">
+<div class="platform"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-android"/></svg> <span>Android video player</span></div>
+<h1 id="intro">One player.<br><em>Every angle.</em></h1>
+<p>Swipe through vertical clips or settle in for a widescreen movie. Aspect plays the videos on your phone, completely offline.</p>
+<div class="actions"><a class="btn red" id="try" href="#demo"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Try live demo</a><a class="btn ghost" href="https://github.com/Mohit-0011/Aspect/releases/download/v8.0/Aspect-8.0.apk"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download APK</a></div>
+<div class="details"><span>Version 8.0</span><span>1.2 MB</span><span>Android 8.0+</span></div>
+</div>
+<div class="devices" aria-label="Aspect running on Android">
+<button type="button" aria-label="Enlarge the Wide player screenshot" class="phone rear" data-index="1"><img src="screens/widescreen.webp" alt="Dark Wide player showing Rainy Streets" width="720" height="1494" fetchpriority="high"></button>
+<button type="button" aria-label="Enlarge the Library screenshot" class="phone front" data-index="0"><img src="screens/lightlib.webp" alt="Light Library featuring Island Surf" width="720" height="1494" fetchpriority="high"></button>
+</div></section>
+</div>
+<main><div class="values"><div class="wrap"><span><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-offline"/></svg>Works offline</span><span><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>No ads or trackers</span><span><b class="badge4k">4K</b>4K playback</span><span><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-code"/></svg>Open source</span></div></div>
+<section class="wrap block" id="demo" aria-labelledby="demo-title">
+<div class="section-head"><div><h2 id="demo-title">Try Aspect</h2><p>Play a sample or open a video in this browser. Your file stays on your device.</p></div><button type="button" class="btn outline" id="choose"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-folder"/></svg>Open a video</button><input type="file" id="file" accept="video/*" hidden></div>
+<div class="theater">
+<div class="stage" id="stage" tabindex="0" role="group" aria-label="Video player. Space plays or pauses. Left and right seek. Swipe up for the next clip.">
+<div id="backdrop"></div><video id="video" playsinline loop muted preload="none" poster="media/Island_Surf.webp" aria-label="Island Surf"></video>
+<button type="button" class="big-play" aria-label="Play video" id="center"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+<div id="note" role="status" hidden></div>
+<div class="controlbar">
+<input type="range" aria-label="Video position" min="0" max="100" step="0.05" value="0" id="seek">
+<div class="controlrow"><button type="button" id="toggle" aria-label="Play" title="Play"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button><button type="button" id="next" aria-label="Next clip" title="Next clip"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button><button type="button" id="mute" aria-label="Unmute" hidden><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-muted"/></svg></button><span id="timing">0:00 / 0:10</span>
+<button id="rate" type="button" aria-label="Playback speed" title="Change playback speed">1×</button><button type="button" id="fit" aria-label="Switch to cover" title="Change video fit">Fit</button><button type="button" id="fs" aria-label="Full screen" title="Full screen"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></button>
+</div></div></div>
+<div class="queue"><div class="modes" role="group" aria-label="Video orientation"><button type="button" data-mode="shorts" aria-pressed="true"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-short"/></svg>Shorts</button><button type="button" data-mode="wide" aria-pressed="false"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-wide"/></svg>Wide</button></div>
+<h3 id="now">Island Surf</h3><p id="modehint">Swipe up on the video or pick another clip.</p><div id="list"></div><p class="demo-note" id="credit">Silent sample footage from <a href="https://github.com/Mohit-0011/Aspect/blob/main/MEDIA.md">Pexels</a>.</p></div></div>
+</section>
+<section class="gallery-bg" id="screenshots" aria-labelledby="gallery-title"><div class="wrap block">
+<div class="section-head"><div><h2 id="gallery-title">Inside the Android app</h2><p>Explore the library, player controls and themes in eight screenshots from Aspect 8.0.</p></div><button class="btn outline" id="all" aria-expanded="false" aria-controls="gallery">Show all 8</button></div>
+<div id="gallery"><button type="button" class="shot" data-index="0"><img loading="lazy" width="720" height="1494" src="screens/lightlib.webp" alt="A poster for Island Surf with Play and Queue controls"><span>Library <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button>
+<button type="button" class="shot" data-index="1"><img loading="lazy" width="720" height="1494" src="screens/widescreen.webp" alt="Rainy Streets playing above other videos in the same folder"><span>Wide player <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button>
+<button type="button" class="shot" data-index="2"><img loading="lazy" width="720" height="1494" src="screens/collage.webp" alt="A searchable two-column collage of travel clips"><span>All clips <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button>
+<button type="button" class="shot" data-index="3"><img loading="lazy" width="720" height="1494" src="screens/surf.webp" alt="A paused portrait video with speed, fit, loop and filter controls"><span>Shorts <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button>
+<button type="button" class="shot" data-index="4"><img loading="lazy" width="720" height="1494" src="screens/mountainwide.webp" alt="Above the Dolomites in the light Wide player"><span>Editorial Light <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button>
+<button type="button" class="shot" data-index="5"><img loading="lazy" width="720" height="1494" src="screens/speed.webp" alt="The speed picker, from half to double speed"><span>Playback speed <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button>
+<button type="button" class="shot" data-index="6"><img loading="lazy" width="720" height="1494" src="screens/library.webp" alt="Tokyo Nights featured in the dark Library"><span>Cinema Vault <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button>
+<button type="button" class="shot" data-index="7"><img loading="lazy" width="720" height="1494" src="screens/config.webp" alt="Theme, layout, motion and haptic preferences"><span>Settings <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-expand"/></svg></span></button></div>
+</div></section>
+<section id="install" class="block wrap" aria-labelledby="install-title">
+<div class="install"><div><img class="appicon" src="img/aspect.svg" width="70" height="70" alt=""><h2 id="install-title">Get Aspect for Android</h2>
+<p>The full player is free. Install the signed APK directly or add the Aspect repository to your F-Droid client.</p>
+<div class="actions"><a class="btn red" href="https://github.com/Mohit-0011/Aspect/releases/download/v8.0/Aspect-8.0.apk"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download APK</a><a class="btn ghost" href="https://github.com/Mohit-0011/Aspect/releases/tag/v8.0">Release notes</a></div>
+<div class="details"><span>Version 8.0</span><span>1.2 MB</span><span>Android 8.0+</span></div></div>
+<div class="addrepo"><img src="img/repository.png" alt="Scan with F-Droid to add the independent Aspect repository" width="166" height="166" loading="lazy"><h3>Install with F-Droid</h3><p>Scan to add the independent Aspect repository, separate from the main F-Droid catalog.</p><div><a href="fdroidrepos://mohit-0011.github.io/Aspect/fdroid/repo?fingerprint=7323FC5F40FEA1885D849A921D42F5FE4A594B2D9E1C8A2AA2B816B33A6E2B7E">Open in F-Droid</a><button id="copy" data-url="https://mohit-0011.github.io/Aspect/fdroid/repo?fingerprint=7323FC5F40FEA1885D849A921D42F5FE4A594B2D9E1C8A2AA2B816B33A6E2B7E"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span aria-live="polite">Copy URL</span></button></div><a class="help" href="https://mohit-0011.github.io/Aspect/fdroid/repo/">Setup &amp; fingerprint</a></div>
+</div></section>
+<section id="faq" class="wrap block" aria-labelledby="questions"><h2 id="questions">FAQ</h2><div>
+<details><summary>How do I add my videos?</summary><p>Tap the playing video, open Settings and scroll to Video sources. Choose a folder or select individual files. Then switch off Built-in test clips. In version 8.0, the seven silent test videos remain until you select a folder or file, even when device scanning is on.</p></details>
+<details><summary>What can I try in the browser?</summary><p>This interactive preview uses your browser’s video player. Try Shorts and Wide, switch clips, change speed, toggle Fit and Cover, or open a local file. The Android app also includes playlists, resume history, seven themes, SRT and WebVTT subtitles, and background audio and picture-in-picture in Wide.</p></details>
+<details><summary>Does Aspect need internet access?</summary><p>Aspect 8.0 requests no internet permission and has no ads, analytics or sign-in. It reads the files or folders you select. The optional device scan needs video or storage access. Foreground playback uses a media service and notification controls.</p></details>
+<details><summary>Will my phone play 4K video?</summary><p>Aspect requires Android 8.0 or later and OpenGL ES 2.0. Playback up to 4K at 60 fps depends on your phone’s decoder, the codec and the file. Built-in H.264 and HEVC clips let you check your device.</p></details>
+<details><summary>How do I verify my download?</summary><p>The GitHub and independent F-Droid releases contain the same APK. Compare the SHA-256 of your downloaded file with the <a href="https://github.com/Mohit-0011/Aspect/releases/tag/v8.0">published checksum</a>. The Android package is <code>app.aspect.local</code>.</p></details>
+</div></section>
+</main><footer><div class="wrap"><a class="brand" href="#top"><img src="img/aspect.svg" width="43" height="43" alt="">Aspect</a><div><a href="https://github.com/Mohit-0011/Aspect">Source</a><a href="https://github.com/Mohit-0011/Aspect/issues">Report an issue</a><a href="https://github.com/Mohit-0011/Aspect/blob/main/MEDIA.md">Credits</a><a href="https://github.com/Mohit-0011/Aspect/blob/main/LICENSE">Apache 2.0</a></div></div></footer>
+<dialog id="viewer" aria-label="Screenshot viewer"><div class="view">
+<button id="close" aria-label="Close screenshot" autofocus><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button><img id="large" alt=""><div class="pager"><button id="before">Previous</button><span id="count"></span><button id="after">Next</button></div><strong id="caption" aria-live="polite"></strong></div></dialog>
+</body></html>
