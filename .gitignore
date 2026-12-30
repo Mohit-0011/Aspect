@@ -1,0 +1,25 @@
+# Build outputs and packaged APKs
+build/
+out/
+*.apk
+*.aab
+*.idsig
+*.dex
+
+# Signing keys and secrets
+*.jks
+*.keystore
+local.properties
+.env
+.env.*
+
+# Local emulator/runtime leftovers
+avd/
+runtime/
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+*.iml
+.idea/
+.vscode/
