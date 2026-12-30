@@ -193,6 +193,19 @@ file.onchange=()=>{
 };
 select('shorts',0,false);
 
+// The guide illustrates the Android controls independently of the web player.
+const gestures = [...document.querySelectorAll('[data-gesture]')];
+const gestureArt = document.querySelector('.gesture-art');
+const gestureTips = document.querySelectorAll('[data-tip]');
+gestures.forEach(button => {
+  button.addEventListener('click', () => {
+    const gesture = button.dataset.gesture;
+    gestures.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    gestureTips.forEach(tip => { tip.hidden = tip.dataset.tip !== gesture; });
+    gestureArt.dataset.scene = gesture;
+  });
+});
+
 const all=byId('all'),gallery=byId('gallery'),viewer=byId('viewer'),shots=[...gallery.querySelectorAll('button')];
 let shot=0;
 function show(index) {
