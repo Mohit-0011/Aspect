@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.app.Activity;
 import android.content.Context;
@@ -53,8 +53,6 @@ public final class YouTubePage extends LinearLayout {
         void onToggleLoop();
         void onToggleShuffle();
         void onShare();
-        void onAddSource();
-        void onOpenSettings();
     }
 
     private static final class LockedHScroll extends HorizontalScrollView {
@@ -83,12 +81,6 @@ public final class YouTubePage extends LinearLayout {
     private final int touchSlop;
     private final AudioManager audioManager;
 
-    private final LinearLayout header;
-    private final FrameLayout logoBadge;
-    private final ImageView logoIcon;
-    private final TextView brandText;
-    private final ImageView addBtn;
-    private final ImageView settingsBtn;
     private final FrameLayout videoHost;
     private final ImageView posterOverlay;
     private final FrameLayout playerOverlay;
@@ -139,35 +131,6 @@ public final class YouTubePage extends LinearLayout {
         this.audioManager = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
         setOrientation(VERTICAL);
         setBackground(LiquidGlass.ambientWallpaper(theme, glassLevel));
-
-        header = new LinearLayout(ctx);
-        header.setOrientation(HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(16), dp(8), dp(8), dp(8));
-
-        logoBadge = new FrameLayout(ctx);
-        logoIcon = new ImageView(ctx);
-        logoIcon.setPadding(dp(6), dp(4), dp(5), dp(4));
-        IgIcons.hideDecorative(logoIcon);
-        logoBadge.addView(logoIcon, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        header.addView(logoBadge, new LayoutParams(dp(30), dp(22)));
-
-        brandText = new TextView(ctx);
-        brandText.setText("Shorts Wide");
-        brandText.setTextColor(IgIcons.TEXT_PRIMARY);
-        brandText.setTextSize(18f);
-        brandText.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        LayoutParams blp = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
-        blp.leftMargin = dp(8);
-        header.addView(brandText, blp);
-
-        addBtn = headerIcon(ctx, IgIcons.Kind.PLUS, "Add videos", cb::onAddSource);
-        settingsBtn = headerIcon(ctx, IgIcons.Kind.SETTINGS, "Library and Settings", cb::onOpenSettings);
-        header.addView(addBtn);
-        header.addView(settingsBtn);
-        header.setVisibility(GONE); // Redundant "Shorts Wide" bar removed per v8.0 design
-        addView(header);
 
         // Top 16:9 player slot with full YouTube gestures
         videoHost = new FrameLayout(ctx);
@@ -396,36 +359,14 @@ public final class YouTubePage extends LinearLayout {
     }
 
     private void applyChromeStyle() {
-        int tp = IgIcons.textPrimary(theme);
         boolean light = FeedStore.isLightTheme(theme);
         setBackground(LiquidGlass.ambientWallpaper(theme, glassLevel));
         setPadding(0, (!fullscreen && light) ? topInset : 0, 0, 0);
         if (topStatusScrim != null) topStatusScrim.setVisibility((fullscreen || light) ? GONE : VISIBLE);
-        logoBadge.setBackground(LiquidGlass.accentPill(theme, 7, density));
-        logoIcon.setImageDrawable(IgIcons.of(IgIcons.Kind.PLAY, IgIcons.accentOnFill(theme)));
-        brandText.setTextColor(tp);
-        brandText.setTypeface(IgIcons.titleTypeface(theme));
-        addBtn.setImageDrawable(IgIcons.of(IgIcons.Kind.PLUS, tp, 1.9f, density));
-        settingsBtn.setImageDrawable(IgIcons.of(IgIcons.Kind.SETTINGS, tp, 1.9f, density));
-        addBtn.setBackground(LiquidGlass.rowRipple(999, density, theme));
-        settingsBtn.setBackground(LiquidGlass.rowRipple(999, density, theme));
         scrubFill.setBackgroundColor(IgIcons.accentFill(theme));
         prevBtn.setBackground(LiquidGlass.circleGlass(0x8814141C, 90, 999, density));
         nextBtn.setBackground(LiquidGlass.circleGlass(0x8814141C, 90, 999, density));
         playBtn.setBackground(LiquidGlass.circleAccent(theme, density));
-        header.setBackgroundColor(IgIcons.headerColor(theme, glassLevel));
-    }
-
-    private ImageView headerIcon(Context ctx, IgIcons.Kind kind, String desc, Runnable onClick) {
-        ImageView iv = new ImageView(ctx);
-        iv.setImageDrawable(IgIcons.of(kind, IgIcons.TEXT_PRIMARY, 1.9f, density));
-        iv.setContentDescription(desc);
-        iv.setBackground(LiquidGlass.circleGlass(0x00000000, 0, 999, density));
-        iv.setPadding(dp(12), dp(12), dp(12), dp(12));
-        iv.setOnClickListener(v -> onClick.run());
-        LiquidGlass.attachSpringPress(iv, () -> Spring.forMotion(motionMode));
-        iv.setLayoutParams(new LayoutParams(dp(48), dp(48)));
-        return iv;
     }
 
     private ImageView miniCircle(Context ctx, IgIcons.Kind kind, String desc, int padDp, Runnable onClick) {
@@ -463,13 +404,11 @@ public final class YouTubePage extends LinearLayout {
         topInset = top;
         bottomInset = bottom;
         setPadding(0, (!fullscreen && FeedStore.isLightTheme(theme)) ? top : 0, 0, 0);
-        header.setPadding(dp(16), top + dp(6), dp(8), dp(6));
         metaAndFeed.setPadding(0, 0, 0, bottom + dp(96));
     }
 
     public void setFullscreen(boolean fs) {
         fullscreen = fs;
-        header.setVisibility(GONE);
         feedScroll.setVisibility(fs ? GONE : VISIBLE);
         setPadding(0, (!fs && FeedStore.isLightTheme(theme)) ? topInset : 0, 0, 0);
         if (topStatusScrim != null) topStatusScrim.setVisibility((fs || FeedStore.isLightTheme(theme)) ? GONE : VISIBLE);

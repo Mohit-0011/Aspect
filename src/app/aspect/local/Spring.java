@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 public final class Spring {
     public static final class State {

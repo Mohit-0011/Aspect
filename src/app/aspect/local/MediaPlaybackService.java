@@ -1,11 +1,11 @@
 /*
  * TODO Checklist — MediaPlaybackService (T1-A Foreground Background Audio + Notification):
- * [x] Low-importance notification channel (shorts_playback)
+ * [x] Low-importance notification channel (aspect_playback)
  * [x] Framework MediaSession + Notification.MediaStyle (zero AndroidX deps)
  * [x] Prev / Play-Pause / Next notification actions routed safely to MainActivity
  * [x] API 26-34 foreground service compliance (mediaPlayback type + stopSelf cleanup)
  */
-package app.drift.local;
+package app.aspect.local;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -28,21 +28,21 @@ public final class MediaPlaybackService extends Service {
         void onServiceNext();
     }
 
-    public static final String ACTION_SHOW = "app.drift.local.SHOW";
-    public static final String ACTION_STOP = "app.drift.local.STOP";
-    public static final String ACTION_TOGGLE = "app.drift.local.TOGGLE";
-    public static final String ACTION_PREV = "app.drift.local.PREV";
-    public static final String ACTION_NEXT = "app.drift.local.NEXT";
+    public static final String ACTION_SHOW = "app.aspect.local.SHOW";
+    public static final String ACTION_STOP = "app.aspect.local.STOP";
+    public static final String ACTION_TOGGLE = "app.aspect.local.TOGGLE";
+    public static final String ACTION_PREV = "app.aspect.local.PREV";
+    public static final String ACTION_NEXT = "app.aspect.local.NEXT";
     public static final String EXTRA_TITLE = "title";
     public static final String EXTRA_SUB = "sub";
     public static final String EXTRA_PLAYING = "playing";
 
-    private static final String CHANNEL_ID = "shorts_playback";
+    private static final String CHANNEL_ID = "aspect_playback";
     private static final int NOTIF_ID = 4201;
     private static volatile ActionBridge bridge;
 
     private MediaSession session;
-    private String lastTitle = "Shorts";
+    private String lastTitle = "Aspect";
     private String lastSub = "Playing audio";
     private boolean lastPlaying = true;
 
@@ -51,7 +51,7 @@ public final class MediaPlaybackService extends Service {
     public static void startOrUpdate(Context ctx, String title, String subtitle, boolean playing) {
         Intent i = new Intent(ctx, MediaPlaybackService.class);
         i.setAction(ACTION_SHOW);
-        i.putExtra(EXTRA_TITLE, title == null ? "Shorts" : title);
+        i.putExtra(EXTRA_TITLE, title == null ? "Aspect" : title);
         i.putExtra(EXTRA_SUB, subtitle == null ? "" : subtitle);
         i.putExtra(EXTRA_PLAYING, playing);
         try {
@@ -70,7 +70,7 @@ public final class MediaPlaybackService extends Service {
     public void onCreate() {
         super.onCreate();
         ensureChannel();
-        session = new MediaSession(this, "ShortsMedia");
+        session = new MediaSession(this, "AspectMedia");
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { if (bridge != null) bridge.onServicePlayPause(); }
             @Override public void onPause() { if (bridge != null) bridge.onServicePlayPause(); }
@@ -151,7 +151,7 @@ public final class MediaPlaybackService extends Service {
         return new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentTitle(lastTitle)
-                .setContentText(lastSub.isEmpty() ? "Shorts background audio" : lastSub)
+                .setContentText(lastSub.isEmpty() ? "Aspect background audio" : lastSub)
                 .setContentIntent(openApp)
                 .setOngoing(lastPlaying)
                 .addAction(new Notification.Action.Builder(null, "Prev", prevPi).build())

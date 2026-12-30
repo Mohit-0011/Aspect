@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -113,7 +113,7 @@ public final class FeedStore {
         }
     }
 
-    private static final String PREFS = "shorts_prefs";
+    static final String PREFS = "aspect_prefs";
     private static final String K_SOURCES = "sources";
     private static final String K_PLAYLISTS = "playlists_json";
     private static final String K_MODE = "mode";
@@ -124,7 +124,6 @@ public final class FeedStore {
     private static final String K_LOOP = "loop";
     private static final String K_VFILTER = "vfilter";
     private static final String K_SMOOTH60 = "smooth60";
-    private static final String K_HORIZONTAL = "horizontal_mode";
     private static final String K_INCLUDE_SAMPLES = "include_samples";
     private static final String K_LAST_KEY = "last_key";
     private static final String K_LAST_POS = "last_pos";
@@ -503,17 +502,11 @@ public final class FeedStore {
     public boolean isSmooth60() { return prefs.getBoolean(K_SMOOTH60, false); }
     public void setSmooth60(boolean v) { prefs.edit().putBoolean(K_SMOOTH60, v).apply(); }
 
-    public boolean isHorizontalMode() { return prefs.getBoolean(K_HORIZONTAL, false); }
-    public void setHorizontalMode(boolean v) { prefs.edit().putBoolean(K_HORIZONTAL, v).apply(); }
-
     public boolean includeSamples() { return prefs.getBoolean(K_INCLUDE_SAMPLES, true); }
     public void setIncludeSamples(boolean v) { prefs.edit().putBoolean(K_INCLUDE_SAMPLES, v).apply(); }
 
     public String getLastKey() { return prefs.getString(K_LAST_KEY, ""); }
     public long getLastPosMs() { return prefs.getLong(K_LAST_POS, 0L); }
-    public void savePosition(String key, long posMs) {
-        prefs.edit().putString(K_LAST_KEY, key == null ? "" : key).putLong(K_LAST_POS, Math.max(0L, posMs)).apply();
-    }
 
     public boolean isSwapPages() { return prefs.getBoolean(K_SWAP_PAGES, false); }
     public void setSwapPages(boolean v) { prefs.edit().putBoolean(K_SWAP_PAGES, v).apply(); }

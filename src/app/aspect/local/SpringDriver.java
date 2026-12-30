@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.animation.ValueAnimator;
 import android.view.Choreographer;

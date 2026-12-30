@@ -1,9 +1,9 @@
-import app.drift.local.Clip;
-import app.drift.local.CodecSelector;
-import app.drift.local.FeedStore;
-import app.drift.local.SubtitleParser;
-import app.drift.local.PlaybackStats;
-import app.drift.local.Spring;
+import app.aspect.local.Clip;
+import app.aspect.local.CodecSelector;
+import app.aspect.local.FeedStore;
+import app.aspect.local.SubtitleParser;
+import app.aspect.local.PlaybackStats;
+import app.aspect.local.Spring;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -101,20 +101,20 @@ public final class CoreUnitTests {
 
     private static void testFoldersAndPlaylistsQueue() {
         Clip c1 = new Clip("1", "u1", "one", "Samples", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", true);
-        Clip c2 = new Clip("2", "u2", "two", "DriftTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", false);
-        Clip c3 = new Clip("3", "u3", "three", "DriftTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", false);
+        Clip c2 = new Clip("2", "u2", "two", "AspectTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", false);
+        Clip c3 = new Clip("3", "u3", "three", "AspectTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", false);
         List<Clip> all = Arrays.asList(c1, c2, c3);
 
         List<FeedStore.FolderEntry> folders = FeedStore.listFolders(all);
         checkEq(2, folders.size(), "two unique folders");
-        checkEq("DriftTest", folders.get(0).name, "folders sorted alpha");
-        checkEq(2, folders.get(0).count, "DriftTest count 2");
+        checkEq("AspectTest", folders.get(0).name, "folders sorted alpha");
+        checkEq(2, folders.get(0).count, "AspectTest count 2");
 
         List<Clip> allQ = FeedStore.buildQueue(all, FeedStore.MODE_ALL, "", null, false, 1L);
         checkEq(3, allQ.size(), "MODE_ALL returns all 3");
 
-        List<Clip> folderQ = FeedStore.buildQueue(all, FeedStore.MODE_FOLDER, "DriftTest", null, false, 1L);
-        checkEq(2, folderQ.size(), "MODE_FOLDER filters to DriftTest");
+        List<Clip> folderQ = FeedStore.buildQueue(all, FeedStore.MODE_FOLDER, "AspectTest", null, false, 1L);
+        checkEq(2, folderQ.size(), "MODE_FOLDER filters to AspectTest");
         checkEq("2", folderQ.get(0).key, "folder order preserved");
 
         FeedStore.Playlist pl = new FeedStore.Playlist("p1", "Favs", Arrays.asList("3", "missing", "1"));

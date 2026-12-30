@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import java.util.Locale;
 
@@ -52,16 +52,6 @@ public final class Clip {
 
     public int displayHeight() {
         return isRotatedQuarterTurn() ? width : height;
-    }
-
-    public boolean is4k() {
-        int shortEdge = Math.min(displayWidth(), displayHeight());
-        int longEdge = Math.max(displayWidth(), displayHeight());
-        return shortEdge >= 2000 || longEdge >= 3600;
-    }
-
-    public boolean isHighFps() {
-        return fps >= 50f;
     }
 
     public String shortTag() {
@@ -139,10 +129,5 @@ public final class Clip {
         if (dot > 0) name = name.substring(0, dot);
         name = name.replace('_', ' ').replace('-', ' ').trim();
         return name.isEmpty() ? title : name;
-    }
-
-    public String handle() {
-        String s = sourceName.toLowerCase(Locale.US).replaceAll("[^a-z0-9._]", "");
-        return s.isEmpty() ? "drift.local" : s;
     }
 }

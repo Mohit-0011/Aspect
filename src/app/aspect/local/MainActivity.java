@@ -1,39 +1,24 @@
 /*
- * TODO Checklist — Shorts v5.0 Requirements (keep updated for clean resume):
- * [x] Save global rule in ~/.gemini/config/GEMINI.md (always add TODO checklist first)
- * [x] Rich saturated aurora gradients & higher-transparency Liquid Glass surfaces
- * [x] Strict orientation visibility (all vertical in Vertical, all horizontal in Horizontal)
- * [x] 4-pane bouncy pager: 1. Library (Playlists/Folders/All), 2. Vertical, 3. Horizontal, 4. Settings
- * [x] Display size % setting in Settings (75%..120% via attachBaseContext densityDpi scaling)
- * [x] Single active video guarantee + Background playback & PiP (ON by default for Horizontal)
- * [x] Horizontal recommendations with separators: (1) Same playlist, (2) Same folder, (3) Next folders
- * [x] YouTube gestures & keyboard shortcuts on Horizontal (double-tap -10/+10/play, long-press 2x,
- *     swipe up/down fullscreen, fullscreen brightness/volume drags, Space/K/J/L/F/M/N/P keys)
- * [x] Run CoreUnitTests, build Shorts.apk, install, verify all 4 panes + gestures + PiP + audit PNGs
+ * TODO Checklist — Aspect v9.0 (keep updated for clean resume):
+ * [x] Rename repo, folder, package (app.aspect.local), app label, APK, theme, prefs, service, tags, keystore
+ * [x] Remove dead code flagged in audit (FeedStore, IgIcons, Clip, YouTubePage hidden header, VideoGlView DEBUG_LOG)
+ * [x] Sanitize build.ps1 (read ASPECT_KS_PASS from env, drop hardcoded password)
+ * [ ] Run CoreUnitTests, build Aspect.apk, open PR & pass ponytail-review rounds
+ * [ ] Install & visually verify Aspect.apk v9.0 live on emulator
  *
- * TODO v5.1 — New Themes (keep all existing features functional):
- * [x] Add THEME_CINEMA_VAULT (05 Apple TV/Infuse), THEME_VISION_GLASS (01 visionOS), THEME_EDITORIAL_LIGHT (02 Pinterest Light)
- * [x] Centralize light/dark/serif tokens in IgIcons + theme-aware LiquidGlass cards/pills/dock/scrim/wallpaper
- * [x] Update LibraryPage, SettingsPage, YouTubePage, ControlsOverlay, Sheets, and system bar appearance
- * TODO v8.0 — Editorial Light & Cinema Vault Exact Builds:
- * [x] Editorial Light (default) + Cinema Vault themes w/ compact Light/Dark toggle in Settings
- * [x] Library Hero Poster Deck swipes up smoothly into zero-text Infinite Collage + Folders/Playlists capsule
- * [x] Shorts Minimal Glass paused controls (clean translucent glass over blurred video)
- * [x] Compact Icon Pill bottom dock (4 crisp icons, active highlight circle, zero label bloat)
- * [x] Remove redundant "Shorts Wide" top header on Wide 16:9 player
- * TODO v9.0 — Tier 1 Necessary Gaps Pack (approved roadmap):
- * [x] T1-A: MediaPlaybackService foreground audio + MediaSession notification (Prev/Play-Pause/Next)
- * [x] T1-B: ACTION_VIEW video/* external Open-With intent handling (onCreate + onNewIntent)
- * [x] T1-C: Per-video resume map (LRU 100 entries) + Continue Watching rail in Library Collage
- * [x] T1-D: Persistent playback speed picker (0.5x..2.0x) on Shorts & Wide
- * [x] T1-E: Pinch-to-zoom (ScaleGestureDetector) + Fit/Cover toggle on Shorts & Wide
- * [x] T1-F: External .srt/.vtt subtitle parser/overlay + audio track switcher
- * [x] T1-G: Optional MediaStore auto-scan toggle w/ runtime permission request
- * [x] T1-H: versionCode=8/8.0, Open-Drift.cmd -> Shorts.apk, hero fade seam fix, Settings inset buffer,
- *           API 26-29 light status bar fallback, Library dock reset to Hero, Collage chevron button
- * [ ] Run CoreUnitTests, build Shorts.apk v9.0, install & verify live on emulator-5580
+ * Prior completed milestones (v5.0–v9.0):
+ * [x] Rich saturated aurora gradients & higher-transparency Liquid Glass surfaces
+ * [x] Strict orientation visibility (all vertical in Shorts, all horizontal in Wide)
+ * [x] 4-pane bouncy pager: Library, Shorts, Wide, Settings
+ * [x] Display size % setting (75%..120%), single active video, background playback & PiP
+ * [x] Horizontal recommendations: Same playlist -> Same folder -> Next folders + YouTube gestures/keys
+ * [x] Editorial Light (default) + Cinema Vault themes w/ Light/Dark toggle
+ * [x] Library Hero Poster Deck -> Infinite Collage + Folders/Playlists + Continue watching rail
+ * [x] Minimal Glass paused controls + Icon Pill dock + removed redundant "Shorts Wide" header
+ * [x] T1-A..H: MediaPlaybackService, ACTION_VIEW, LRU-100 resume map, speed picker, pinch zoom + Fit/Cover,
+ *     .srt/.vtt subtitles + audio track switcher, optional MediaStore scan, versionCode=8/8.0
  */
-package app.drift.local;
+package app.aspect.local;
 
 import android.app.Activity;
 import android.app.PictureInPictureParams;
@@ -151,7 +136,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void attachBaseContext(Context newBase) {
         try {
-            SharedPreferences sp = newBase.getSharedPreferences("shorts_prefs", Context.MODE_PRIVATE);
+            SharedPreferences sp = newBase.getSharedPreferences(FeedStore.PREFS, Context.MODE_PRIVATE);
             int pct = sp.getInt("display_scale_pct", 100);
             if (pct != 100 && pct >= 65 && pct <= 140) {
                 Configuration cfg = new Configuration(newBase.getResources().getConfiguration());
@@ -546,8 +531,6 @@ public final class MainActivity extends Activity {
             @Override public void onToggleLoop() { toggleLoop(); }
             @Override public void onToggleShuffle() { toggleShuffle(); }
             @Override public void onShare() { shareClip(currentClip()); }
-            @Override public void onAddSource() { navigateToPage(FeedStore.PAGE_LIBRARY, true); }
-            @Override public void onOpenSettings() { navigateToPage(FeedStore.PAGE_SETTINGS, true); }
         });
 
         // Pane: Settings

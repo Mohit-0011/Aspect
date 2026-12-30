@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -13,7 +13,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 public final class SampleProvider extends ContentProvider {
-    public static final String AUTHORITY = "app.drift.local.files";
+    public static final String AUTHORITY = "app.aspect.local.files";
 
     public static Uri getShareUri(Context ctx, Clip clip) {
         if (clip.uriString.startsWith("content://")) {
