@@ -1,0 +1,1 @@
+Play local videos in a vertical feed or a widescreen player, even offline

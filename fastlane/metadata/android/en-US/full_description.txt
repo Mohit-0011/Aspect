@@ -1,0 +1,11 @@
+Give portrait clips and landscape videos their own space. Select videos or a folder on your phone. Aspect sorts the clips by orientation so you can swipe through Shorts or settle into Wide.
+
+• Browse a poster deck, search a grid of clips and create playlists.
+• Return to a video from the Library and resume where you left off.
+• Switch between Fit and Cover, adjust speed from 0.5× to 2× and load SRT or WebVTT subtitles.
+• Use picture-in-picture or keep the audio playing in the background in Wide.
+• Choose one of seven themes and adjust motion and display size.
+
+Aspect 8.0 works without an account or internet permission. Select files with Android’s picker or opt into a device video scan. Seven silent test clips are included. To see just your own clips, choose a folder or individual files, then turn off Built-in test clips in Settings.
+
+Requires Android 8.0 or later and OpenGL ES 2.0. Codec, resolution and frame rate support depend on your device. The travel footage shown in screenshots illustrates an imported library and is not bundled with the app.

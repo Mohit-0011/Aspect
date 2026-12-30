@@ -1,0 +1,1 @@
+Aspect 8.0 brings a searchable library, separate Shorts and Wide views, playlists, resume playback, a speed picker, subtitle support and seven themes. Play local videos without an account. Wide also supports background audio and picture-in-picture.

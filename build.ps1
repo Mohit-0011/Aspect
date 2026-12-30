@@ -1,7 +1,9 @@
+param([switch]$Unsigned)
+
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$sdk = 'C:\Android\Sdk'
+$sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { 'C:\Android\Sdk' }
 $bt = "$sdk\build-tools\34.0.0"
 $androidJar = "$sdk\platforms\android-34\android.jar"
 $aapt2 = "$bt\aapt2.exe"
@@ -17,10 +19,10 @@ $testClasses = "$build\test-classes"
 $out = "$root\out"
 $ks = "$root\aspect.jks"
 
-if (-not (Test-Path $ks)) {
+if (-not $Unsigned -and -not (Test-Path $ks)) {
     throw "Missing keystore at $ks"
 }
-if ([string]::IsNullOrWhiteSpace($env:ASPECT_KS_PASS)) {
+if (-not $Unsigned -and [string]::IsNullOrWhiteSpace($env:ASPECT_KS_PASS)) {
     throw "Set ASPECT_KS_PASS environment variable to the keystore password."
 }
 
@@ -36,7 +38,7 @@ $pureSrc = @(
     "$root\src\app\aspect\local\SubtitleParser.java",
     "$root\tests\CoreUnitTests.java"
 )
-& javac --release 11 -cp $androidJar -d $testClasses $pureSrc
+& javac -encoding UTF-8 --release 11 -cp $androidJar -d $testClasses $pureSrc
 if ($LASTEXITCODE -ne 0) { throw "Unit test compile failed" }
 & java -cp "$testClasses;$androidJar" CoreUnitTests
 if ($LASTEXITCODE -ne 0) { throw "CoreUnitTests failed" }
@@ -51,7 +53,7 @@ if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 
 Write-Host '[3/6] Compiling Java sources...'
 $srcFiles = Get-ChildItem -Path "$root\src", $gen -Filter '*.java' -Recurse | ForEach-Object { $_.FullName }
-& javac --release 11 -Xlint:deprecation -cp $androidJar -d $classes $srcFiles
+& javac -encoding UTF-8 --release 11 -Xlint:deprecation -cp $androidJar -d $classes $srcFiles
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 
 Write-Host '[4/6] Dexing with d8...'
@@ -77,6 +79,12 @@ $zip.Dispose()
 
 & $zipalign -f -p 4 "$build\base.apk" "$build\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw "zipalign failed" }
+
+if ($Unsigned) {
+    Copy-Item -LiteralPath "$build\aligned.apk" -Destination "$out\Aspect-unsigned.apk" -Force
+    Write-Host '[6/6] Created out\Aspect-unsigned.apk for verification or signing by a distributor.'
+    return
+}
 
 Write-Host '[6/6] Signing APK with apksigner...'
 $finalApk = "$out\Aspect.apk"
