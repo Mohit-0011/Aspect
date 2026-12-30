@@ -9,7 +9,9 @@
   <a href="https://mohit-0011.github.io/Aspect/fdroid/repo/">Add the Aspect F-Droid repository</a>
 </p>
 
-Use **Shorts** to swipe through portrait videos and **Wide** to watch landscape clips with a queue from your own folders. The app works offline. Version 8.0 has no ads, trackers, account requirement or internet permission.
+Aspect organizes the videos on your phone into two players. Swipe through portrait clips in **Shorts**, then open **Wide** to watch a landscape video, float it over another app or keep the audio playing. Everything works offline. Version 8.0 has no ads, trackers, account requirement or internet permission.
+
+[Explore Android features](https://mohit-0011.github.io/Aspect/#features) · [See the gesture guide](https://mohit-0011.github.io/Aspect/#gestures) · [Get started](#getting-started)
 
 ## Screenshots
 
@@ -22,6 +24,50 @@ Use **Shorts** to swipe through portrait videos and **Wide** to watch landscape 
 
 [All eight Android screenshots](fastlane/metadata/android/en-US/images/phoneScreenshots) · [Sample media credits](MEDIA.md)
 
+## Feature highlights
+
+### Your own Shorts and Wide queues
+
+- **Automatic sorting.** Aspect checks video rotation before routing portrait and square clips to Shorts and landscape clips to Wide. Each player remembers its own Fit or Cover setting.
+- **A searchable library.** Swipe up from the poster deck to see all clips. Search by video title or folder, browse thumbnails, create playlists and add a clip with **+ List**. Play a folder or playlist in order, shuffle the queue, loop one video or turn on auto-advance.
+- **Offline recommendations.** Wide shows videos from the same playlist first, then the same folder, then other folders. It skips duplicates and the current video.
+- **Continue watching.** Return to six recent unfinished videos from the Library. Aspect saves up to 100 playback positions on your device.
+
+### Playback beyond the player
+
+- **Picture-in-picture and background audio.** Leave Wide while a video plays to float it above other apps on supported devices. To listen with the video hidden, enable background playback and turn off PiP. Use the media notification to play, pause or switch videos.
+- **Subtitles and alternate audio.** Load an external SRT or WebVTT file. Tap **CC** in Wide or pause and hold **+ List** in Shorts. In Wide, use **Audio** to switch between available tracks.
+- **Six speeds.** Choose 0.5×, 0.75×, 1×, 1.25×, 1.5× or 2×. In Wide, hold a video for a quick burst of 2× playback.
+- **Open and share.** Open a video in Aspect from an Android file manager. Use **Share** in Wide or **Share video** in Settings to send the current file through Android’s share menu.
+
+### Picture quality and performance
+
+- **4K at 60 fps on supported devices.** The player ranks Android MediaCodec decoders for each file, favors hardware acceleration and can fall back to MediaPlayer. Try the seven built-in test clips, including 4K60 H.264 and HEVC samples.
+- **Real-time video filters.** HD sharpens edges and adjusts contrast. High Saturation boosts color. Combine them, or choose Off to see the original. Filters leave the source file untouched.
+- **Smooth 60fps.** This optional setting blends adjacent frames on the GPU for sources below 50 fps. Output depends on your phone and the clip. Blending can leave ghosting in fast motion.
+- **Playback diagnostics.** Open **Settings → Current video** to check the resolution, codec, file size, decoder and output frame rate. The output line shows dropped frames or a comparison of decoded and displayed frame rates when blending is active.
+
+### Appearance and navigation
+
+- **Seven themes.** Switch between Editorial Light and Cinema Vault, or try Crimson, iOS Blue, Emerald, Mono or visionOS Glass.
+- **Four panes.** Swipe between Library, Shorts, Wide and Settings, or use the dock. Reverse the pane order, start in Shorts or Wide, or return to the last player.
+- **Glass and motion.** Adjust the glass opacity from translucent to solid, make the dock automatic, always visible or hidden, and turn haptics on or off. Choose Bouncy, Fluid, Snappy or Reduced motion and scale the interface from 75% to 120%.
+
+## Wide gestures and keyboard shortcuts
+
+These controls apply to the Android app. The [browser demo](https://mohit-0011.github.io/Aspect/#demo) lets you try switching queues, swiping between clips, seeking, speed, Fit and Cover, full screen and opening a local file.
+
+| Action in Wide | Touch | Keyboard |
+| --- | --- | --- |
+| Play or pause | Double-tap the center | `Space` or `K` |
+| Skip back or forward 10 seconds | Double-tap the left or right side | `J` or `L`, or the left or right arrow key |
+| Play at 2× | Hold the video, then release for 1× | — |
+| Zoom up to 3× | Spread two fingers to zoom in, pinch to zoom out | — |
+| Enter or leave full screen | Swipe up to enter, down to exit | `F` |
+| Change brightness or volume | In full screen, slide vertically on the left for brightness or right for volume | — |
+| Previous or next video | Tap once to show the transport controls | `P` or `N` |
+| Mute or unmute | Tap Sound or Muted | `M` |
+
 ## Getting started
 
 1. Install **Aspect 8.0** on Android 8.0 or later with OpenGL ES 2.0. The package is `app.aspect.local`.
@@ -31,12 +77,8 @@ Use **Shorts** to swipe through portrait videos and **Wide** to watch landscape 
 
 For F-Droid, add the [independent project repository](https://mohit-0011.github.io/Aspect/fdroid/repo/) in the client's repository settings and refresh. This feed distributes the developer-signed APK separately from F-Droid's main catalog. Its repository certificate SHA-256 is `7323FC5F40FEA1885D849A921D42F5FE4A594B2D9E1C8A2AA2B816B33A6E2B7E`.
 
-## Playback and privacy
+## Privacy and video sources
 
-- Make playlists, browse folders and resume a video. The resume history keeps up to 100 entries locally.
-- Pick 0.5×, 0.75×, 1×, 1.25×, 1.5× or 2× speed. Use Fit or Cover, load SRT or WebVTT subtitles, or switch available audio tracks.
-- Choose from seven themes including Editorial Light and Cinema Vault. Adjust the dock, animation, display size, video filters and optional frame blending.
-- The Java player uses Android MediaCodec and OpenGL ES. 4K and 60 fps depend on codec and device capabilities. Frame blending is optional.
 - Android's file picker grants selected access. The optional device scan uses video access on Android 13+ or storage access on older devices and reads up to 200 videos. Foreground media and notification permissions support background playback and controls.
 - The application contains seven silent playback tests. Some frames still show earlier project names. The travel videos in the screenshots were imported into a test emulator.
 
