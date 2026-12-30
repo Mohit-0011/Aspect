@@ -1,4 +1,4 @@
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.app.Activity;
 import android.content.Context;
@@ -624,7 +624,7 @@ public final class YouTubePage extends LinearLayout {
         }
         if (count == 0 && current == null) {
             TextView empty = new TextView(ctx);
-            empty.setText("No horizontal 16:9 videos found.\nAdd landscape clips from Library or Settings.");
+            empty.setText("No landscape videos yet.\nAdd videos in Settings to watch them here.");
             empty.setTextColor(IgIcons.TEXT_SECONDARY);
             empty.setTextSize(14f);
             empty.setGravity(Gravity.CENTER);

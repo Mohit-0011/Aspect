@@ -42,7 +42,7 @@ def build():
             path.mkdir()
         pure = ["Clip", "FeedStore", "PlaybackStats", "CodecSelector", "Spring", "SubtitleParser"]
         javac = ("javac", "-encoding", "UTF-8", "--release", "11", "-classpath", ANDROID)
-        run(*javac, "-d", test, *["src/app/aspect/local/" + n + ".java" for n in pure],
+        run(*javac, "-d", test, *["src/io/github/mohit0011/aspect/" + n + ".java" for n in pure],
             "tests/CoreUnitTests.java")
         run("java", "-cp", os.pathsep.join(map(str, [test, ANDROID])), "CoreUnitTests")
         res = stage / "res.zip"
@@ -57,14 +57,11 @@ def build():
         run("java", "-cp", D8, "com.android.tools.r8.D8", "--min-api", "26",
             "--lib", ANDROID, "--output", dex, jar)
         with zipfile.ZipFile(apk, "a") as zf:
-            for source in [*sorted(dex.glob("*.dex")), *sorted((ROOT / "assets/samples").glob("*.mp4"))]:
-                is_dex = source.suffix == ".dex"
-                name = source.name if is_dex else source.relative_to(ROOT).as_posix()
-                info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            for source in sorted(dex.glob("*.dex")):
+                info = zipfile.ZipInfo(source.name, (1980, 1, 1, 0, 0, 0))
                 info.create_system = 3
                 info.external_attr = 0o100644 << 16
-                zf.writestr(info, source.read_bytes(),
-                            zipfile.ZIP_DEFLATED if is_dex else zipfile.ZIP_STORED)
+                zf.writestr(info, source.read_bytes(), zipfile.ZIP_DEFLATED)
         aligned = stage / "aligned.apk"
         run(ALIGN, "-p", "4", apk, aligned)
         run(ALIGN, "-c", "4", aligned)

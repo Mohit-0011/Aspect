@@ -9,7 +9,7 @@
   <a href="https://mohit-0011.github.io/Aspect/fdroid/repo/">Add the Aspect F-Droid repository</a>
 </p>
 
-Aspect organizes the videos on your phone into two players. Swipe through portrait clips in **Shorts**, then open **Wide** to watch a landscape video, float it over another app or keep the audio playing. Everything works offline. Version 8.0 has no ads, trackers, account requirement or internet permission.
+Aspect organizes the videos on your phone into two players. Swipe through portrait clips in **Shorts**, then open **Wide** to watch a landscape video, float it over another app or keep the audio playing. Everything works offline. Version 8.1 has no ads, trackers, account requirement or internet permission.
 
 [Explore Android features](https://mohit-0011.github.io/Aspect/#features) · [See the gesture guide](https://mohit-0011.github.io/Aspect/#gestures) · [Get started](#getting-started)
 
@@ -42,7 +42,7 @@ Aspect organizes the videos on your phone into two players. Swipe through portra
 
 ### Picture quality and performance
 
-- **4K at 60 fps on supported devices.** The player ranks Android MediaCodec decoders for each file, favors hardware acceleration and can fall back to MediaPlayer. Try the seven built-in test clips, including 4K60 H.264 and HEVC samples.
+- **4K at 60 fps on supported devices.** The player ranks Android MediaCodec decoders for each file, favors hardware acceleration and can fall back to MediaPlayer.
 - **Real-time video filters.** HD sharpens edges and adjusts contrast. High Saturation boosts color. Combine them, or choose Off to see the original. Filters leave the source file untouched.
 - **Smooth 60fps.** This optional setting blends adjacent frames on the GPU for sources below 50 fps. Output depends on your phone and the clip. Blending can leave ghosting in fast motion.
 - **Playback diagnostics.** Open **Settings → Current video** to check the resolution, codec, file size, decoder and output frame rate. The output line shows dropped frames or a comparison of decoded and displayed frame rates when blending is active.
@@ -70,17 +70,19 @@ These controls apply to the Android app. The [browser demo](https://mohit-0011.g
 
 ## Getting started
 
-1. Install **Aspect 8.0** on Android 8.0 or later with OpenGL ES 2.0. The package is `app.aspect.local`.
-2. Tap the playing test clip to reveal the dock. Open Settings and scroll to **Video sources**.
-3. Choose a folder or select videos. Then disable **Built-in test clips** for a library containing only your videos. In 8.0 the samples stay visible when no folder or individual file is selected, even with the device scan turned on.
+1. Install **Aspect 8.1** on Android 8.0 or later with OpenGL ES 2.0. Its package is `io.github.mohit0011.aspect`.
+2. Tap **Select videos** for individual files or **Choose a folder** for a collection. The library starts empty. If your first selection is entirely landscape, Aspect opens Wide automatically.
+3. Open **Settings → Video sources** to add more files or enable the optional device scan.
 4. In **Library**, swipe up to search all clips. Swipe between panes or use the dock. The **Wide** view supports background audio and picture-in-picture.
+
+**Coming from [8.0](https://github.com/Mohit-0011/Aspect/releases/tag/v8.0)?** Version 8.1 uses a new package and signing key. Both versions can stay installed. Select your folders again in 8.1. Playlists, preferences and watch history stay in the earlier installation.
 
 For F-Droid, add the [independent project repository](https://mohit-0011.github.io/Aspect/fdroid/repo/) in the client's repository settings and refresh. This feed distributes the developer-signed APK separately from F-Droid's main catalog. Its repository certificate SHA-256 is `7323FC5F40FEA1885D849A921D42F5FE4A594B2D9E1C8A2AA2B816B33A6E2B7E`.
 
 ## Privacy and video sources
 
 - Android's file picker grants selected access. The optional device scan uses video access on Android 13+ or storage access on older devices and reads up to 200 videos. Foreground media and notification permissions support background playback and controls.
-- The application contains seven silent playback tests. Some frames still show earlier project names. The travel videos in the screenshots were imported into a test emulator.
+- The APK contains no video files. The travel footage in the demo and screenshots comes from an example library. See the [privacy policy](PRIVACY.md).
 
 ## Build and test
 
@@ -107,7 +109,7 @@ $env:ASPECT_KS_PASS = [PSCredential]::new('aspect', $secret).GetNetworkCredentia
 try { .\build.ps1 } finally { Remove-Item Env:ASPECT_KS_PASS }
 ```
 
-The signing script runs the core tests, compiles, packages, aligns and verifies **out/Aspect.apk**. See [the release notes](https://github.com/Mohit-0011/Aspect/releases/tag/v8.0) for the published APK checksum.
+The signing script runs the core tests, compiles, packages, aligns and verifies **out/Aspect.apk**. See [the release notes](https://github.com/Mohit-0011/Aspect/releases/tag/v8.1) for the published APK checksum.
 
 ## License
 

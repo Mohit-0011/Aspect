@@ -1,4 +1,4 @@
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import java.util.Locale;
 

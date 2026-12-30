@@ -5,7 +5,7 @@
  * [x] Prev / Play-Pause / Next notification actions routed safely to MainActivity
  * [x] API 26-34 foreground service compliance (mediaPlayback type + stopSelf cleanup)
  */
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -28,11 +28,11 @@ public final class MediaPlaybackService extends Service {
         void onServiceNext();
     }
 
-    public static final String ACTION_SHOW = "app.aspect.local.SHOW";
-    public static final String ACTION_STOP = "app.aspect.local.STOP";
-    public static final String ACTION_TOGGLE = "app.aspect.local.TOGGLE";
-    public static final String ACTION_PREV = "app.aspect.local.PREV";
-    public static final String ACTION_NEXT = "app.aspect.local.NEXT";
+    public static final String ACTION_SHOW = "io.github.mohit0011.aspect.SHOW";
+    public static final String ACTION_STOP = "io.github.mohit0011.aspect.STOP";
+    public static final String ACTION_TOGGLE = "io.github.mohit0011.aspect.TOGGLE";
+    public static final String ACTION_PREV = "io.github.mohit0011.aspect.PREV";
+    public static final String ACTION_NEXT = "io.github.mohit0011.aspect.NEXT";
     public static final String EXTRA_TITLE = "title";
     public static final String EXTRA_SUB = "sub";
     public static final String EXTRA_PLAYING = "playing";

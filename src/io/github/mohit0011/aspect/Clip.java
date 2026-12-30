@@ -1,4 +1,4 @@
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import java.util.Locale;
 
@@ -14,19 +14,18 @@ public final class Clip {
     public final float fps;
     public final int rotation;
     public final String mimeType;
-    public final boolean isSample;
     public final boolean hasAudio;
 
     public Clip(String key, String uriString, String title, String sourceName,
                 long sizeBytes, long durationMs, int width, int height,
-                float fps, int rotation, String mimeType, boolean isSample) {
+                float fps, int rotation, String mimeType) {
         this(key, uriString, title, sourceName, sizeBytes, durationMs, width, height,
-                fps, rotation, mimeType, isSample, true);
+                fps, rotation, mimeType, true);
     }
 
     public Clip(String key, String uriString, String title, String sourceName,
                 long sizeBytes, long durationMs, int width, int height,
-                float fps, int rotation, String mimeType, boolean isSample, boolean hasAudio) {
+                float fps, int rotation, String mimeType, boolean hasAudio) {
         this.key = key == null ? "" : key;
         this.uriString = uriString == null ? "" : uriString;
         this.title = title == null ? "Video" : title;
@@ -38,7 +37,6 @@ public final class Clip {
         this.fps = fps > 0f ? fps : 0f;
         this.rotation = ((rotation % 360) + 360) % 360;
         this.mimeType = mimeType == null || mimeType.isEmpty() ? "video/avc" : mimeType;
-        this.isSample = isSample;
         this.hasAudio = hasAudio;
     }
 

@@ -1,4 +1,4 @@
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.content.ContentResolver;
 import android.content.ContentUris;
@@ -16,7 +16,6 @@ import android.provider.OpenableColumns;
 import android.util.Log;
 import android.util.LruCache;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -54,41 +53,10 @@ public final class Catalog {
 
     private Catalog() {}
 
-    public static List<Clip> loadSamples(Context ctx) {
-        List<File> files = SampleAssets.ensureExtracted(ctx);
-        List<Clip> clips = new ArrayList<>();
-        for (File f : files) {
-            MediaExtractor ex = new MediaExtractor();
-            try {
-                ex.setDataSource(f.getAbsolutePath());
-                String folder = f.getName().contains("16x9") ? "Horizontal" : "Samples";
-                Clip c = probeExtractor(ex, "sample:" + f.getName(), "file://" + f.getAbsolutePath(),
-                        f.getName(), folder, f.length(), true);
-                if (c != null) clips.add(c);
-            } catch (Throwable t) {
-                Log.w(TAG, "Sample probe failed: " + f.getName() + " | " + t.getMessage());
-            } finally {
-                try { ex.release(); } catch (Throwable ignored) {}
-            }
-        }
-        return clips;
-    }
-
-    public static ScanResult scanSources(Context ctx, List<String> sourceUris, boolean includeSamples) {
-        return scanSources(ctx, sourceUris, includeSamples, false);
-    }
-
-    public static ScanResult scanSources(Context ctx, List<String> sourceUris,
-                                         boolean includeSamples, boolean includeMediaStore) {
+    public static ScanResult scanSources(Context ctx, List<String> sourceUris, boolean includeMediaStore) {
         List<Clip> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         int skipped = 0;
-
-        if (includeSamples) {
-            for (Clip c : loadSamples(ctx)) {
-                if (seen.add(c.key)) out.add(c);
-            }
-        }
 
         if (includeMediaStore) {
             skipped += scanMediaStore(ctx, seen, out);
@@ -170,7 +138,7 @@ public final class Catalog {
                     out.add(new Clip(key, key, name == null ? "Video" : name,
                             (bucket == null || bucket.isEmpty()) ? "Device" : bucket,
                             sz, cur.getLong(durIdx), w, h, 30f, 0,
-                            cur.getString(mimeIdx) == null ? "video/avc" : cur.getString(mimeIdx), false));
+                            cur.getString(mimeIdx) == null ? "video/avc" : cur.getString(mimeIdx)));
                     added++;
                 } else {
                     Clip c = probeSafUri(ctx, uri, bucket == null ? "Device" : bucket);
@@ -225,7 +193,7 @@ public final class Catalog {
         MediaExtractor ex = new MediaExtractor();
         try {
             ex.setDataSource(ctx, uri, null);
-            return probeExtractor(ex, uri.toString(), uri.toString(), title, folderName, size, false);
+            return probeExtractor(ex, uri.toString(), uri.toString(), title, folderName, size);
         } catch (Throwable t) {
             Log.w(TAG, "probeSafUri failed: " + uri + " | " + t.getMessage());
             return null;
@@ -235,7 +203,7 @@ public final class Catalog {
     }
 
     private static Clip probeExtractor(MediaExtractor ex, String key, String uriStr,
-                                       String title, String folderName, long size, boolean isSample) {
+                                       String title, String folderName, long size) {
         int width = 0, height = 0, rotation = 0;
         long durMs = 0L;
         float fps = 0f;
@@ -258,7 +226,7 @@ public final class Catalog {
             }
         }
         if (width <= 0 || height <= 0) return null;
-        return new Clip(key, uriStr, title, folderName, size, durMs, width, height, fps, rotation, mime, isSample, hasAudio);
+        return new Clip(key, uriStr, title, folderName, size, durMs, width, height, fps, rotation, mime, hasAudio);
     }
 
     private static float readFps(MediaExtractor ex, int trackIdx, MediaFormat fmt) {

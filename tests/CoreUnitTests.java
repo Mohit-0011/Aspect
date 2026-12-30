@@ -1,9 +1,9 @@
-import app.aspect.local.Clip;
-import app.aspect.local.CodecSelector;
-import app.aspect.local.FeedStore;
-import app.aspect.local.SubtitleParser;
-import app.aspect.local.PlaybackStats;
-import app.aspect.local.Spring;
+import io.github.mohit0011.aspect.Clip;
+import io.github.mohit0011.aspect.CodecSelector;
+import io.github.mohit0011.aspect.FeedStore;
+import io.github.mohit0011.aspect.SubtitleParser;
+import io.github.mohit0011.aspect.PlaybackStats;
+import io.github.mohit0011.aspect.Spring;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -36,14 +36,25 @@ public final class CoreUnitTests {
         testSpringPhysics();
         testOrientationAndPagerMapping();
         testHorizontalRecommendations();
+        testPlayerWithContent();
         testThemesCatalog();
         testResumeAndSubtitles();
         System.out.println("PASS: " + passed + " assertions passed.");
     }
 
+    private static void testPlayerWithContent() {
+        int shorts = FeedStore.PAGE_VERTICAL, wide = FeedStore.PAGE_HORIZONTAL;
+        for (int pref : new int[]{shorts, wide}) {
+            checkEq(shorts, FeedStore.playerWithContent(pref, false, false), "empty library shows picker");
+            checkEq(shorts, FeedStore.playerWithContent(pref, true, false), "portrait only");
+            checkEq(wide, FeedStore.playerWithContent(pref, false, true), "landscape only");
+            checkEq(pref, FeedStore.playerWithContent(pref, true, true), "honor preferred player");
+        }
+    }
+
     private static void testRotated4kClip() {
         Clip c = new Clip("k1", "file:///a.mp4", "4k_rot", "Camera", 10_000_000L, 4000L,
-                3840, 2160, 59.94f, 90, "video/avc", false, true);
+                3840, 2160, 59.94f, 90, "video/avc", true);
         checkEq(2160, c.displayWidth(), "rotation 90 swaps width");
         checkEq(3840, c.displayHeight(), "rotation 90 swaps height");
         checkEq("4K 60", c.specBadge(), "rotated 4K 59.94fps badge");
@@ -52,23 +63,23 @@ public final class CoreUnitTests {
 
     private static void testCoverAlwaysFillsScreen() {
         Clip land = new Clip("k2", "file:///b.mp4", "wide", "Movies", 1L, 1000L,
-                1920, 1080, 30f, 0, "video/avc", false, false);
+                1920, 1080, 30f, 0, "video/avc", false);
         int[] cover = land.computeFittedBounds(540, 1080, true);
         checkEq(1920, cover[0], "landscape cover fills height -> width 1920");
         checkEq(1080, cover[1], "landscape cover fills height -> height 1080");
         check(!land.hasAudio, "silent clip hasAudio false");
 
         Clip sq = new Clip("k3", "file:///c.mp4", "sq", "Movies", 1L, 1000L,
-                720, 720, 30f, 0, "video/avc", false);
+                720, 720, 30f, 0, "video/avc");
         int[] sqCover = sq.computeFittedBounds(540, 1080, true);
         checkEq(1080, sqCover[0], "square cover width 1080");
         checkEq(1080, sqCover[1], "square cover height 1080");
     }
 
     private static void testSpecBadges() {
-        Clip fhd = new Clip("a", "u", "f", "s", 1L, 1000L, 1080, 1920, 60f, 0, "video/avc", true);
+        Clip fhd = new Clip("a", "u", "f", "s", 1L, 1000L, 1080, 1920, 60f, 0, "video/avc");
         checkEq("1080p 60", fhd.specBadge(), "1080p 60 badge");
-        Clip hevc = new Clip("c", "u", "e", "s", 1L, 1000L, 2160, 3840, 60f, 0, "video/hevc", true);
+        Clip hevc = new Clip("c", "u", "e", "s", 1L, 1000L, 2160, 3840, 60f, 0, "video/hevc");
         checkEq("HEVC", hevc.codecLabel(), "HEVC label");
         checkEq("0:04", Clip.formatDuration(4000L), "format 4s");
         checkEq("1:05", Clip.formatDuration(65000L), "format 65s");
@@ -100,9 +111,9 @@ public final class CoreUnitTests {
     }
 
     private static void testFoldersAndPlaylistsQueue() {
-        Clip c1 = new Clip("1", "u1", "one", "Samples", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", true);
-        Clip c2 = new Clip("2", "u2", "two", "AspectTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", false);
-        Clip c3 = new Clip("3", "u3", "three", "AspectTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc", false);
+        Clip c1 = new Clip("1", "u1", "one", "Camera", 1L, 1000L, 720, 1280, 30f, 0, "video/avc");
+        Clip c2 = new Clip("2", "u2", "two", "AspectTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc");
+        Clip c3 = new Clip("3", "u3", "three", "AspectTest", 1L, 1000L, 720, 1280, 30f, 0, "video/avc");
         List<Clip> all = Arrays.asList(c1, c2, c3);
 
         List<FeedStore.FolderEntry> folders = FeedStore.listFolders(all);
@@ -184,9 +195,9 @@ public final class CoreUnitTests {
     }
 
     private static void testOrientationAndPagerMapping() {
-        Clip port = new Clip("p", "u1", "p", "Samples", 1L, 1000L, 1080, 1920, 60f, 0, "video/avc", true);
-        Clip land = new Clip("l", "u2", "l", "Horizontal", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc", true);
-        Clip rot = new Clip("r", "u3", "r", "Camera", 1L, 1000L, 3840, 2160, 60f, 90, "video/avc", false);
+        Clip port = new Clip("p", "u1", "p", "Camera", 1L, 1000L, 1080, 1920, 60f, 0, "video/avc");
+        Clip land = new Clip("l", "u2", "l", "Horizontal", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc");
+        Clip rot = new Clip("r", "u3", "r", "Camera", 1L, 1000L, 3840, 2160, 60f, 90, "video/avc");
         List<Clip> all = Arrays.asList(port, land, rot);
 
         List<Clip> verts = FeedStore.filterByOrientation(all, FeedStore.ORIENT_VERTICAL);
@@ -218,11 +229,11 @@ public final class CoreUnitTests {
     }
 
     private static void testHorizontalRecommendations() {
-        Clip h1 = new Clip("h1", "u1", "h1", "Alpha", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc", true);
-        Clip h2 = new Clip("h2", "u2", "h2", "Alpha", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc", true);
-        Clip h3 = new Clip("h3", "u3", "h3", "Beta", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc", true);
-        Clip h4 = new Clip("h4", "u4", "h4", "Gamma", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc", true);
-        Clip v1 = new Clip("v1", "u5", "v1", "Alpha", 1L, 1000L, 1080, 1920, 60f, 0, "video/avc", true);
+        Clip h1 = new Clip("h1", "u1", "h1", "Alpha", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc");
+        Clip h2 = new Clip("h2", "u2", "h2", "Alpha", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc");
+        Clip h3 = new Clip("h3", "u3", "h3", "Beta", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc");
+        Clip h4 = new Clip("h4", "u4", "h4", "Gamma", 1L, 1000L, 1920, 1080, 60f, 0, "video/avc");
+        Clip v1 = new Clip("v1", "u5", "v1", "Alpha", 1L, 1000L, 1080, 1920, 60f, 0, "video/avc");
         List<Clip> all = Arrays.asList(h1, h2, h3, h4, v1);
 
         FeedStore.Playlist pl = new FeedStore.Playlist("p1", "WideMix", Arrays.asList("h1", "h3", "v1"));
@@ -267,8 +278,8 @@ public final class CoreUnitTests {
         checkEq("1.5×", FeedStore.speedLabel(1.5f), "speed 1.5x label");
         checkEq("0.75×", FeedStore.speedLabel(0.75f), "speed 0.75x label");
 
-        Clip c1 = new Clip("c1", "u1", "One", "Samples", 1L, 60000L, 1080, 1920, 60f, 0, "video/avc", true);
-        Clip c2 = new Clip("c2", "u2", "Two", "Samples", 1L, 60000L, 1080, 1920, 60f, 0, "video/avc", true);
+        Clip c1 = new Clip("c1", "u1", "One", "Camera", 1L, 60000L, 1080, 1920, 60f, 0, "video/avc");
+        Clip c2 = new Clip("c2", "u2", "Two", "Camera", 1L, 60000L, 1080, 1920, 60f, 0, "video/avc");
         java.util.Map<String, Long> rm = FeedStore.updateResumeMap(null, "c2", 9000L, 60000L);
         rm = FeedStore.updateResumeMap(rm, "c1", 4000L, 60000L);
         List<Clip> cw = FeedStore.continueWatching(Arrays.asList(c1, c2), rm, 4);

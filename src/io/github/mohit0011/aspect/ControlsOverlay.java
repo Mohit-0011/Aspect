@@ -1,4 +1,4 @@
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.animation.ValueAnimator;
 import android.content.Context;

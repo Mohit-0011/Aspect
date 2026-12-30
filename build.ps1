@@ -1,4 +1,4 @@
-param([switch]$Unsigned)
+param([switch]$Unsigned, [string]$Keystore)
 
 $ErrorActionPreference = 'Stop'
 
@@ -17,7 +17,7 @@ $classes = "$build\classes"
 $dexDir = "$build\dex"
 $testClasses = "$build\test-classes"
 $out = "$root\out"
-$ks = "$root\aspect.jks"
+$ks = if ($Keystore) { $Keystore } else { "$root\aspect.jks" }
 
 if (-not $Unsigned -and -not (Test-Path $ks)) {
     throw "Missing keystore at $ks"
@@ -30,12 +30,12 @@ Write-Host '[1/6] Running CoreUnitTests...'
 Remove-Item $testClasses -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $testClasses, $out | Out-Null
 $pureSrc = @(
-    "$root\src\app\aspect\local\Clip.java",
-    "$root\src\app\aspect\local\FeedStore.java",
-    "$root\src\app\aspect\local\PlaybackStats.java",
-    "$root\src\app\aspect\local\CodecSelector.java",
-    "$root\src\app\aspect\local\Spring.java",
-    "$root\src\app\aspect\local\SubtitleParser.java",
+    "$root\src\io\github\mohit0011\aspect\Clip.java",
+    "$root\src\io\github\mohit0011\aspect\FeedStore.java",
+    "$root\src\io\github\mohit0011\aspect\PlaybackStats.java",
+    "$root\src\io\github\mohit0011\aspect\CodecSelector.java",
+    "$root\src\io\github\mohit0011\aspect\Spring.java",
+    "$root\src\io\github\mohit0011\aspect\SubtitleParser.java",
     "$root\tests\CoreUnitTests.java"
 )
 & javac -encoding UTF-8 --release 11 -cp $androidJar -d $testClasses $pureSrc
@@ -62,19 +62,13 @@ if ($LASTEXITCODE -ne 0) { throw "jar failed" }
 & $d8 --min-api 26 --lib $androidJar --output $dexDir "$build\classes.jar"
 if ($LASTEXITCODE -ne 0) { throw "d8 failed" }
 
-Write-Host '[5/6] Packaging classes.dex, assets & zipalign...'
+Write-Host '[5/6] Packaging classes.dex & zipalign...'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::Open("$build\base.apk", [System.IO.Compression.ZipArchiveMode]::Update)
 $existing = $zip.GetEntry('classes.dex')
 if ($existing) { $existing.Delete() }
 [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$dexDir\classes.dex", 'classes.dex', [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
-Get-ChildItem -Path "$root\assets\samples" -Filter '*.mp4' -File | ForEach-Object {
-    $entryName = "assets/samples/$($_.Name)"
-    $old = $zip.GetEntry($entryName)
-    if ($old) { $old.Delete() }
-    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $entryName, [System.IO.Compression.CompressionLevel]::NoCompression) | Out-Null
-}
 $zip.Dispose()
 
 & $zipalign -f -p 4 "$build\base.apk" "$build\aligned.apk"

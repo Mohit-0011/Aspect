@@ -1,4 +1,4 @@
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.content.Context;
 import android.graphics.Typeface;
@@ -39,7 +39,6 @@ public final class SettingsPage extends LinearLayout {
         void onChooseFolder();
         void onSelectVideos();
         void onToggleMediaStore();
-        void onToggleSamples();
         void onRefresh();
         void onFilterTap();
         void onToggleSmooth60();
@@ -123,7 +122,7 @@ public final class SettingsPage extends LinearLayout {
                        int mode, String activeFolder, String activePlaylistId,
                        List<Clip> allClips, List<FeedStore.FolderEntry> folders,
                        List<FeedStore.Playlist> playlists, int sourceCount,
-                       boolean includeSamples, boolean mediaStoreScan, int vfilter, boolean smooth60,
+                       boolean mediaStoreScan, int vfilter, boolean smooth60,
                        boolean loop, boolean shuffle, boolean muted,
                        Clip currentClip, PlaybackStats.Snapshot snap, float glOutFps) {
         this.glassLevel = glassLevel;
@@ -291,10 +290,6 @@ public final class SettingsPage extends LinearLayout {
         sCard.addView(toggleRow(ctx, IgIcons.Kind.FOLDER, "Scan device videos",
                 "Auto-load Camera, Movies & Downloads",
                 mediaStoreScan, accentFill, cb::onToggleMediaStore));
-        divider(ctx, sCard);
-        sCard.addView(toggleRow(ctx, IgIcons.Kind.INFO, "Built-in test clips",
-                "4K60 H.264/HEVC · 1080p60 · 720p30",
-                includeSamples, accentFill, cb::onToggleSamples));
         divider(ctx, sCard);
         sCard.addView(row(ctx, IgIcons.Kind.REFRESH, "Refresh videos", null, tp, cb::onRefresh));
         body.addView(sCard);

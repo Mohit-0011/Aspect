@@ -1,13 +1,4 @@
-/*
- * TODO Checklist — LibraryPage (v8.0 Editorial Light & Cinema Vault):
- * [x] Default Hero Poster Deck matching Editorial Light (stacked rounded card) & Cinema Vault (full-bleed fade + 3 shelves)
- * [x] Smooth vertical swipe-up gesture (plus tap handle) revealing Infinite Collage wall
- * [x] Zero-text 2-column staggered masonry collage of all clips w/ live active dot + tap-to-play
- * [x] Floating bottom search/folders/settings capsule switching cleanly to Folders & Playlists (with delete)
- * [x] Respect horizontal pager swipes & inner ScrollView scrolling cleanly (no mistouches)
- * [x] Swipe-down from top of Collage (or tap grabber) smoothly collapses back to Hero Poster Deck
- */
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -440,9 +431,9 @@ public final class LibraryPage extends FrameLayout {
             LinearLayout ctaRow = new LinearLayout(ctx);
             ctaRow.setOrientation(LinearLayout.HORIZONTAL);
             ctaRow.setGravity(Gravity.CENTER);
-            ctaRow.addView(heroCta(ctx, "Play", true, () -> {
+            ctaRow.addView(heroCta(ctx, heroClip == null ? "Add videos" : "Play", true, () -> {
                 if (heroClip != null) cb.onPlayClip(heroClip);
-                else cb.onPlayAllVertical();
+                else cb.onOpenSettings();
             }));
             View gap = new View(ctx);
             ctaRow.addView(gap, new LinearLayout.LayoutParams(dp(10), 1));
@@ -454,7 +445,7 @@ public final class LibraryPage extends FrameLayout {
             }));
             col.addView(ctaRow);
 
-            // 3 portrait shelf cards (Samples / Horizontal / Favorites or Playlists)
+            // 3 portrait shelf cards (Shorts / Wide / Favorites or Playlists)
             LinearLayout shelf = new LinearLayout(ctx);
             shelf.setOrientation(LinearLayout.HORIZONTAL);
             LinearLayout.LayoutParams shLp = new LinearLayout.LayoutParams(
@@ -536,7 +527,7 @@ public final class LibraryPage extends FrameLayout {
         info.setOrientation(LinearLayout.VERTICAL);
         info.setPadding(dp(20), dp(16), dp(20), dp(22));
         TextView ey = new TextView(ctx);
-        ey.setText(heroClip != null ? ("Continue · " + heroClip.sourceName + " · " + heroClip.specBadge()) : "Samples ready");
+        ey.setText(heroClip != null ? ("Continue · " + heroClip.sourceName + " · " + heroClip.specBadge()) : "Your library");
         ey.setTextColor(0xFFFDE68A);
         ey.setTextSize(11.5f);
         ey.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
@@ -554,9 +545,9 @@ public final class LibraryPage extends FrameLayout {
 
         LinearLayout ctaRow = new LinearLayout(ctx);
         ctaRow.setOrientation(LinearLayout.HORIZONTAL);
-        ctaRow.addView(heroCtaLight(ctx, "Play", true, () -> {
+        ctaRow.addView(heroCtaLight(ctx, heroClip == null ? "Add videos" : "Play", true, () -> {
             if (heroClip != null) cb.onPlayClip(heroClip);
-            else cb.onPlayAllVertical();
+            else cb.onOpenSettings();
         }));
         View gap = new View(ctx);
         ctaRow.addView(gap, new LinearLayout.LayoutParams(dp(10), 1));

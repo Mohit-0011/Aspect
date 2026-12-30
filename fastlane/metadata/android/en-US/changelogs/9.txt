@@ -1,0 +1,1 @@
+Choose individual videos or a folder on first launch. Aspect now starts with an empty library and opens Wide automatically for a landscape-only collection. The APK contains no test videos. This release installs separately from 8.0, so select your videos again.

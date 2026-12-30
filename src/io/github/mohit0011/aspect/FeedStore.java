@@ -1,4 +1,4 @@
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -124,7 +124,6 @@ public final class FeedStore {
     private static final String K_LOOP = "loop";
     private static final String K_VFILTER = "vfilter";
     private static final String K_SMOOTH60 = "smooth60";
-    private static final String K_INCLUDE_SAMPLES = "include_samples";
     private static final String K_LAST_KEY = "last_key";
     private static final String K_LAST_POS = "last_pos";
     private static final String K_SWAP_PAGES = "swap_pages";
@@ -234,6 +233,13 @@ public final class FeedStore {
             if (order[i] == page) return i;
         }
         return swap ? 2 : 1;
+    }
+
+    // Prefer the requested player when possible. The empty Shorts pane hosts the file picker.
+    public static int playerWithContent(int preferred, boolean hasShorts, boolean hasWide) {
+        if (!hasWide) return PAGE_VERTICAL;
+        if (!hasShorts) return PAGE_HORIZONTAL;
+        return preferred;
     }
 
     public static int effectiveLaunchPage(int launchPref, int lastPage) {
@@ -416,7 +422,6 @@ public final class FeedStore {
                 .remove(K_LAST_KEY)
                 .remove(K_LAST_POS)
                 .putInt(K_MODE, MODE_ALL)
-                .putBoolean(K_INCLUDE_SAMPLES, true)
                 .apply();
     }
 
@@ -502,8 +507,6 @@ public final class FeedStore {
     public boolean isSmooth60() { return prefs.getBoolean(K_SMOOTH60, false); }
     public void setSmooth60(boolean v) { prefs.edit().putBoolean(K_SMOOTH60, v).apply(); }
 
-    public boolean includeSamples() { return prefs.getBoolean(K_INCLUDE_SAMPLES, true); }
-    public void setIncludeSamples(boolean v) { prefs.edit().putBoolean(K_INCLUDE_SAMPLES, v).apply(); }
 
     public String getLastKey() { return prefs.getString(K_LAST_KEY, ""); }
     public long getLastPosMs() { return prefs.getLong(K_LAST_POS, 0L); }

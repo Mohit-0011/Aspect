@@ -1,4 +1,4 @@
-Swipe through your own videos offline. Aspect sorts portrait and square clips into Shorts and landscape videos into Wide. Use Fit or Cover independently in each player.
+Select videos or choose a folder and play your own videos offline. Aspect sorts portrait and square clips into Shorts and landscape videos into Wide. Use Fit or Cover independently in each player.
 
 Your library
 
@@ -16,13 +16,15 @@ Wide player controls
 Picture and sound
 
 • Choose six playback speeds from 0.5× to 2×. Sharpen details, boost color or combine both filters. Smooth 60fps optionally blends frames on the GPU for lower frame rates.
-• Try seven built-in test clips, including 4K60 H.264 and HEVC. Check the decoder, resolution and output frame rate in Settings. Playback depends on your device and the file.
+• Play H.264 or HEVC videos at up to 4K and 60 fps on supported devices. Check the decoder, resolution and output frame rate in Settings. Playback depends on your device and the file.
 
 Make it yours
 
 • Pick from seven themes, including Editorial Light and Cinema Vault. Adjust glass opacity, the dock, haptics, animation and display size. Reduced motion is available.
 • Reverse the four panes or start with Shorts, Wide or your last player.
 
-Aspect 8.0 has no ads, trackers, account requirement or internet permission. Select files or a folder, open a video from your file manager or opt into a device scan. Share individual clips through Android’s share menu.
+Aspect 8.1 has no ads, trackers, account requirement or internet permission. Select files or a folder, open a video from your file manager or opt into a device scan. Share individual clips through Android’s share menu.
 
-Requires Android 8.0 or later and OpenGL ES 2.0. To hide the silent test clips, first choose a folder or individual videos, then turn off Built-in test clips. The travel footage in the screenshots comes from an imported library.
+Requires Android 8.0 or later and OpenGL ES 2.0. The APK contains no videos. The screenshots show an imported library.
+
+Version 8.1 installs separately from 8.0. Select your videos again to get started.

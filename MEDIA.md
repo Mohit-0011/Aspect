@@ -1,8 +1,6 @@
 # Media credits
 
-Aspect contains seven silent, synthetic video test patterns in `assets/samples`. They test different frame rates, orientations and codecs. Some of them display the earlier project names Drift or Shorts.
-
-The phone screenshots are captures from the signed Aspect 8.0 app on an Android 14 emulator. The example library contains excerpts from the following videos, used under the [Pexels License](https://www.pexels.com/license/). The clip titles below are the local filenames used in the gallery. “Into the Clouds” is a portrait crop of the Dolomites footage.
+Aspect 8.1 starts with an empty library. The welcome screen comes from the signed 8.1 release. The other phone screenshots show unchanged player and library views from the signed 8.0 release. Both were captured on Android 14. The example library contains excerpts from the following videos, used under the [Pexels License](https://www.pexels.com/license/). The clip titles below are the local filenames used in the gallery. “Into the Clouds” is a portrait crop of the Dolomites footage.
 
 - [Rainy Streets](https://www.pexels.com/video/walking-in-a-street-in-asia-3941990/)
 - [The Lineup](https://www.pexels.com/video/aerial-footage-of-people-surfing-7108965/)

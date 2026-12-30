@@ -1,24 +1,4 @@
-/*
- * TODO Checklist — Aspect v9.0 (keep updated for clean resume):
- * [x] Rename repo, folder, package (app.aspect.local), app label, APK, theme, prefs, service, tags, keystore
- * [x] Remove dead code flagged in audit (FeedStore, IgIcons, Clip, YouTubePage hidden header, VideoGlView DEBUG_LOG)
- * [x] Sanitize build.ps1 (read ASPECT_KS_PASS from env, drop hardcoded password)
- * [ ] Run CoreUnitTests, build Aspect.apk, open PR & pass ponytail-review rounds
- * [ ] Install & visually verify Aspect.apk v9.0 live on emulator
- *
- * Prior completed milestones (v5.0–v9.0):
- * [x] Rich saturated aurora gradients & higher-transparency Liquid Glass surfaces
- * [x] Strict orientation visibility (all vertical in Shorts, all horizontal in Wide)
- * [x] 4-pane bouncy pager: Library, Shorts, Wide, Settings
- * [x] Display size % setting (75%..120%), single active video, background playback & PiP
- * [x] Horizontal recommendations: Same playlist -> Same folder -> Next folders + YouTube gestures/keys
- * [x] Editorial Light (default) + Cinema Vault themes w/ Light/Dark toggle
- * [x] Library Hero Poster Deck -> Infinite Collage + Folders/Playlists + Continue watching rail
- * [x] Minimal Glass paused controls + Icon Pill dock + removed redundant "Shorts Wide" header
- * [x] T1-A..H: MediaPlaybackService, ACTION_VIEW, LRU-100 resume map, speed picker, pinch zoom + Fit/Cover,
- *     .srt/.vtt subtitles + audio track switcher, optional MediaStore scan, versionCode=8/8.0
- */
-package app.aspect.local;
+package io.github.mohit0011.aspect;
 
 import android.app.Activity;
 import android.app.PictureInPictureParams;
@@ -108,8 +88,7 @@ public final class MainActivity extends Activity {
     private Uri pendingViewUri = null;
     private YouTubePage youtubePage;
     private SettingsPage settingsPage;
-    private LinearLayout emptyState;
-    private TextView emptyText;
+    private WelcomeView emptyState;
     private TextView errorBanner;
     private View dockScrim;
     private LinearLayout dockBar;
@@ -453,31 +432,8 @@ public final class MainActivity extends Activity {
         verticalPane.addView(errorBanner, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
 
-        emptyState = new LinearLayout(this);
-        emptyState.setOrientation(LinearLayout.VERTICAL);
-        emptyState.setGravity(Gravity.CENTER);
-        emptyState.setBackgroundColor(IgIcons.BG_VOID);
+        emptyState = new WelcomeView(this, this::openFilesPicker, this::openFolderPicker);
         emptyState.setVisibility(View.GONE);
-        emptyText = new TextView(this);
-        emptyText.setTextColor(IgIcons.TEXT_SECONDARY);
-        emptyText.setTextSize(14.5f);
-        emptyText.setGravity(Gravity.CENTER);
-        emptyText.setPadding(dp(24), 0, dp(24), 0);
-        emptyState.addView(emptyText);
-        TextView emptyBtn = new TextView(this);
-        emptyBtn.setText("Open Library");
-        emptyBtn.setTextColor(IgIcons.accentOnFill(store.getAccentTheme()));
-        emptyBtn.setTextSize(14f);
-        emptyBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        emptyBtn.setMinimumHeight(dp(48));
-        emptyBtn.setGravity(Gravity.CENTER);
-        emptyBtn.setPadding(dp(20), dp(12), dp(20), dp(12));
-        emptyBtn.setBackground(LiquidGlass.accentPill(store.getAccentTheme(), 999, density));
-        emptyBtn.setOnClickListener(v -> navigateToPage(FeedStore.PAGE_LIBRARY, true));
-        LinearLayout.LayoutParams ebLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        ebLp.topMargin = dp(16);
-        emptyState.addView(emptyBtn, ebLp);
         verticalPane.addView(emptyState, full());
 
         // Pane: Horizontal YouTube-style
@@ -535,7 +491,7 @@ public final class MainActivity extends Activity {
 
         // Pane: Settings
         settingsPage = new SettingsPage(this, new SettingsPage.Callbacks() {
-            @Override public void onClose() { navigateToPage(mediaPage, true); }
+            @Override public void onClose() { navigateToPage(availablePlayer(), true); }
             @Override public void onToggleLightDark() {
                 int next = FeedStore.toggleLightDarkTheme(store.getAccentTheme());
                 store.setAccentTheme(next);
@@ -637,10 +593,6 @@ public final class MainActivity extends Activity {
             @Override public void onChooseFolder() { openFolderPicker(); }
             @Override public void onSelectVideos() { openFilesPicker(); }
             @Override public void onToggleMediaStore() { toggleMediaStoreScan(); }
-            @Override public void onToggleSamples() {
-                store.setIncludeSamples(!store.includeSamples());
-                refreshCatalog(false);
-            }
             @Override public void onRefresh() { refreshCatalog(true); }
             @Override public void onFilterTap() { openFilterSheet(); }
             @Override public void onToggleSmooth60() { toggleSmooth60(); }
@@ -702,6 +654,10 @@ public final class MainActivity extends Activity {
         if (page == FeedStore.PAGE_SETTINGS) return settingsPage;
         if (page == FeedStore.PAGE_HORIZONTAL) return youtubePage;
         return verticalPane;
+    }
+
+    private int availablePlayer() {
+        return FeedStore.playerWithContent(mediaPage, !verticalQueue.isEmpty(), !horizontalQueue.isEmpty());
     }
 
     private void navigateToPage(int page, boolean animated) {
@@ -780,7 +736,7 @@ public final class MainActivity extends Activity {
         if (page == FeedStore.PAGE_HORIZONTAL) {
             overlay.show(false);
             refreshYouTube();
-        } else if (pausedByUser) {
+        } else if (pausedByUser && currentClip() != null) {
             overlay.bind(currentClip(), activeQueueTitle(), verticalIdx, verticalQueue.size(),
                     store.isMuted(), store.isLoopCurrent(), store.getVideoFilter(),
                     store.isSmooth60(), player.getPositionMs());
@@ -950,7 +906,7 @@ public final class MainActivity extends Activity {
                 store.isHapticsEnabled(), store.getDisplayScalePct(), store.isBgPlayEnabled(), store.isPipEnabled(),
                 store.getMode(), store.getActiveFolder(), store.getActivePlaylistId(),
                 allClips, FeedStore.listFolders(allClips), store.getPlaylists(),
-                store.getSources().size(), store.includeSamples(), store.isMediaStoreScanEnabled(), store.getVideoFilter(),
+                store.getSources().size(), store.isMediaStoreScanEnabled(), store.getVideoFilter(),
                 store.isSmooth60(), store.isLoopCurrent(), store.isShuffle(), store.isMuted(),
                 currentClip(), latestStats, glView.getOutputFps());
     }
@@ -1005,14 +961,17 @@ public final class MainActivity extends Activity {
 
     private void refreshCatalog(boolean restoreLast) {
         List<String> sources = store.getSources();
-        boolean includeSamples = store.includeSamples() || sources.isEmpty();
         boolean includeMs = store.isMediaStoreScanEnabled();
         io.execute(() -> {
-            Catalog.ScanResult res = Catalog.scanSources(getApplicationContext(), sources, includeSamples, includeMs);
+            Catalog.ScanResult res = Catalog.scanSources(getApplicationContext(), sources, includeMs);
             main.post(() -> {
                 allClips = res.clips;
                 if (res.skipped > 0) Toast.makeText(this, res.skipped + " file(s) skipped", Toast.LENGTH_SHORT).show();
                 rebuildQueues(restoreLast, true);
+                if ((activePage == FeedStore.PAGE_VERTICAL || activePage == FeedStore.PAGE_HORIZONTAL)
+                        && activePage != availablePlayer()) {
+                    navigateToPage(availablePlayer(), false);
+                }
                 refreshLibrary();
                 if (activePage == FeedStore.PAGE_SETTINGS) refreshSettingsPage();
                 if (pendingViewUri != null) {
@@ -1047,7 +1006,10 @@ public final class MainActivity extends Activity {
         horizontalIdx = findKeepIndex(horizontalQueue, restoreLast ? store.getLastKey() : keyOf(horizontalQueue, horizontalIdx));
 
         if (verticalQueue.isEmpty()) {
-            emptyText.setText("No vertical clips found.\nOpen Library or Settings to add videos.");
+            emptyState.showPortraitHint(!horizontalQueue.isEmpty());
+            overlay.show(false);
+            errorBanner.setVisibility(View.GONE);
+            verticalSubtitleView.setVisibility(View.GONE);
             emptyState.setVisibility(View.VISIBLE);
         } else {
             emptyState.setVisibility(View.GONE);
@@ -1365,7 +1327,12 @@ public final class MainActivity extends Activity {
         try {
             Intent send = new Intent(Intent.ACTION_SEND);
             send.setType("video/*");
-            send.putExtra(Intent.EXTRA_STREAM, SampleProvider.getShareUri(this, clip));
+            Uri uri = Uri.parse(clip.uriString);
+            if (!"content".equals(uri.getScheme())) {
+                Toast.makeText(this, "Select this file in Aspect before sharing", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            send.putExtra(Intent.EXTRA_STREAM, uri);
             send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(send, "Share video"));
         } catch (Throwable t) {
@@ -1451,7 +1418,14 @@ public final class MainActivity extends Activity {
             libraryPage.setCollageOpen(false, true);
             return;
         }
-        if (activePage != FeedStore.PAGE_VERTICAL) { navigateToPage(FeedStore.PAGE_VERTICAL, true); return; }
+        if (activePage == FeedStore.PAGE_LIBRARY || activePage == FeedStore.PAGE_SETTINGS) {
+            navigateToPage(availablePlayer(), true);
+            return;
+        }
+        if (activePage == FeedStore.PAGE_HORIZONTAL && !verticalQueue.isEmpty()) {
+            navigateToPage(FeedStore.PAGE_VERTICAL, true);
+            return;
+        }
         super.onBackPressed();
     }
 
