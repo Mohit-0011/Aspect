@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.content.ContentResolver;
 import android.content.ContentUris;
@@ -43,7 +43,7 @@ public final class Catalog {
         }
     }
 
-    private static final String TAG = "DriftCatalog";
+    private static final String TAG = "AspectCatalog";
     private static final int MAX_DEPTH = 4;
     private static final LruCache<String, Bitmap> THUMB_CACHE = new LruCache<>(16 * 1024 * 1024) {
         @Override

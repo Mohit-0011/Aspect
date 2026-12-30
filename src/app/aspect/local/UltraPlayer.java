@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.content.Context;
 import android.media.AudioAttributes;
@@ -43,7 +43,7 @@ public final class UltraPlayer {
         void onError(Clip clip, String reason);
     }
 
-    private static final String TAG = "DriftPlayer";
+    private static final String TAG = "AspectPlayer";
     private static final long TIMEOUT_US = 2_000L;
     private static final long LATE_DROP_US = 50_000L;
     private static final long SEVERE_DRIFT_US = 200_000L;
@@ -613,7 +613,7 @@ public final class UltraPlayer {
         private volatile AudioTrack track;
 
         AudioWorker(Clip clip, int trackIdx, long startMs, int initialEpoch, long gen) {
-            super("shorts-audio-" + gen);
+            super("aspect-audio-" + gen);
             this.clip = clip;
             this.trackIdx = trackIdx;
             this.startMs = startMs;

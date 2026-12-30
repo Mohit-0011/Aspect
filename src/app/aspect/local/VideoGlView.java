@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.content.Context;
 import android.graphics.SurfaceTexture;
@@ -23,8 +23,7 @@ public final class VideoGlView extends GLSurfaceView implements GLSurfaceView.Re
         void onVideoSurfaceDestroyed();
     }
 
-    private static final String TAG = "ShortsGL";
-    private static final boolean DEBUG_LOG = false;
+    private static final String TAG = "AspectGL";
 
     private static final String DIRECT_VERT =
             "attribute vec4 aPos;\n" +
@@ -136,7 +135,6 @@ public final class VideoGlView extends GLSurfaceView implements GLSurfaceView.Re
     private long lastDecodedNs = 0L;
 
     private final java.util.concurrent.atomic.AtomicInteger pendingFrames = new java.util.concurrent.atomic.AtomicInteger(0);
-    private int debugAvail = 0, debugUpdated = 0;
     private volatile boolean hasFrame = false;
     private volatile boolean playing = true;
     private volatile boolean smooth60 = false;
@@ -318,7 +316,6 @@ public final class VideoGlView extends GLSurfaceView implements GLSurfaceView.Re
         releaseBlurFbos();
         surfaceTexture = new SurfaceTexture(oesTex);
         surfaceTexture.setOnFrameAvailableListener(st -> {
-            debugAvail++;
             pendingFrames.incrementAndGet();
             requestRender();
         });
@@ -375,11 +372,6 @@ public final class VideoGlView extends GLSurfaceView implements GLSurfaceView.Re
                 st.updateTexImage();
                 st.getTransformMatrix(stMatrix);
                 hasFrame = true;
-                debugUpdated++;
-                if (DEBUG_LOG && (debugUpdated <= 5 || debugUpdated % 30 == 0)) {
-                    Log.i(TAG, "frame #" + debugUpdated + " avail=" + debugAvail + " pf=" + pf
-                            + " ts=" + st.getTimestamp() + " blend=" + doBlend + " src=" + videoW + "x" + videoH);
-                }
                 if (doBlend && histFbo[0] != 0) {
                     if (lastDecodedNs > 0L) hasPrev = true;
                     currIdx = 1 - currIdx;

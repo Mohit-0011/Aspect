@@ -1,6 +1,5 @@
-package app.drift.local;
+package app.aspect.local;
 
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
@@ -9,8 +8,6 @@ import android.graphics.PixelFormat;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 
 public final class IgIcons {
@@ -28,15 +25,6 @@ public final class IgIcons {
     public static final int ACCENT_GREEN_TEXT = 0xFF4ADE80;
     public static final int ACCENT_BLUE = 0xFF1D4ED8;
     public static final int ACCENT_BLUE_TEXT = 0xFF60A5FA;
-
-    // Back-compat aliases
-    public static final int IG_BLACK = BG_VOID;
-    public static final int IG_WHITE = TEXT_PRIMARY;
-    public static final int IG_GRAY = TEXT_SECONDARY;
-    public static final int IG_SHEET = SURFACE_ELEVATED;
-    public static final int IG_DIVIDER = BORDER_SUBTLE;
-    public static final int IG_RED = ACCENT_RED;
-    public static final int IG_BLUE = ACCENT_BLUE;
 
     public static int accentFill(int theme) {
         switch (theme) {
@@ -129,28 +117,6 @@ public final class IgIcons {
 
     public static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color, -1f);
-    }
-
-    public static Drawable ripple(int fill, int stroke, int radiusDp, float density) {
-        GradientDrawable content = new GradientDrawable();
-        content.setColor(fill);
-        content.setCornerRadius(radiusDp * density);
-        if (stroke != 0) content.setStroke(Math.max(1, Math.round(density)), stroke);
-        GradientDrawable mask = new GradientDrawable();
-        mask.setColor(0xFFFFFFFF);
-        mask.setCornerRadius(radiusDp * density);
-        return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), content, mask);
-    }
-
-    public static Drawable circleRipple(int fill, int stroke, float density) {
-        GradientDrawable content = new GradientDrawable();
-        content.setShape(GradientDrawable.OVAL);
-        content.setColor(fill);
-        if (stroke != 0) content.setStroke(Math.max(1, Math.round(density)), stroke);
-        GradientDrawable mask = new GradientDrawable();
-        mask.setShape(GradientDrawable.OVAL);
-        mask.setColor(0xFFFFFFFF);
-        return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), content, mask);
     }
 
     private static final class IconDrawable extends Drawable {

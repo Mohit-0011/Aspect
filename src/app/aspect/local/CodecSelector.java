@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;

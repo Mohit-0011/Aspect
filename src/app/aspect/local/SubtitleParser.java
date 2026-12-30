@@ -4,7 +4,7 @@
  * [x] Strip basic inline HTML tags (<i>, <b>, <u>, <font>)
  * [x] O(log n) binary-search cue lookup by playback timestamp (ms)
  */
-package app.drift.local;
+package app.aspect.local;
 
 import java.util.ArrayList;
 import java.util.Collections;

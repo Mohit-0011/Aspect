@@ -7,7 +7,7 @@
  * [x] Respect horizontal pager swipes & inner ScrollView scrolling cleanly (no mistouches)
  * [x] Swipe-down from top of Collage (or tap grabber) smoothly collapses back to Hero Poster Deck
  */
-package app.drift.local;
+package app.aspect.local;
 
 import android.content.Context;
 import android.graphics.Bitmap;

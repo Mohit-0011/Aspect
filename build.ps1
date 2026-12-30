@@ -29,12 +29,12 @@ Write-Host '[1/6] Running CoreUnitTests...'
 Remove-Item $testClasses -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $testClasses, $out | Out-Null
 $pureSrc = @(
-    "$root\src\app\drift\local\Clip.java",
-    "$root\src\app\drift\local\FeedStore.java",
-    "$root\src\app\drift\local\PlaybackStats.java",
-    "$root\src\app\drift\local\CodecSelector.java",
-    "$root\src\app\drift\local\Spring.java",
-    "$root\src\app\drift\local\SubtitleParser.java",
+    "$root\src\app\aspect\local\Clip.java",
+    "$root\src\app\aspect\local\FeedStore.java",
+    "$root\src\app\aspect\local\PlaybackStats.java",
+    "$root\src\app\aspect\local\CodecSelector.java",
+    "$root\src\app\aspect\local\Spring.java",
+    "$root\src\app\aspect\local\SubtitleParser.java",
     "$root\tests\CoreUnitTests.java"
 )
 & javac --release 11 -cp $androidJar -d $testClasses $pureSrc
@@ -43,7 +43,7 @@ if ($LASTEXITCODE -ne 0) { throw "Unit test compile failed" }
 if ($LASTEXITCODE -ne 0) { throw "CoreUnitTests failed" }
 
 Write-Host '[2/6] Compiling resources with aapt2...'
-Remove-Item $build\res.zip, $build\base.apk, $build\aligned.apk, $gen, $classes, $dexDir -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item $build\res.zip, $build\base.apk, $build\aligned.apk, $build\classes.jar, $gen, $classes, $dexDir -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $gen, $classes, $dexDir | Out-Null
 & $aapt2 compile --dir "$root\res" -o "$build\res.zip"
 if ($LASTEXITCODE -ne 0) { throw "aapt2 compile failed" }
@@ -56,8 +56,9 @@ $srcFiles = Get-ChildItem -Path "$root\src", $gen -Filter '*.java' -Recurse | Fo
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 
 Write-Host '[4/6] Dexing with d8...'
-$classFiles = Get-ChildItem -Path $classes -Filter '*.class' -Recurse | ForEach-Object { $_.FullName }
-& $d8 --min-api 26 --lib $androidJar --output $dexDir $classFiles
+& jar cf "$build\classes.jar" -C $classes .
+if ($LASTEXITCODE -ne 0) { throw "jar failed" }
+& $d8 --min-api 26 --lib $androidJar --output $dexDir "$build\classes.jar"
 if ($LASTEXITCODE -ne 0) { throw "d8 failed" }
 
 Write-Host '[5/6] Packaging classes.dex, assets & zipalign...'
@@ -79,7 +80,7 @@ $zip.Dispose()
 if ($LASTEXITCODE -ne 0) { throw "zipalign failed" }
 
 Write-Host '[6/6] Signing APK with apksigner...'
-$finalApk = "$out\Shorts.apk"
+$finalApk = "$out\Aspect.apk"
 & $apksigner sign --ks $ks --ks-key-alias aspect --ks-pass "pass:$ksPass" --key-pass "pass:$ksPass" --out $finalApk "$build\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw "apksigner failed" }
 & $apksigner verify --print-certs $finalApk

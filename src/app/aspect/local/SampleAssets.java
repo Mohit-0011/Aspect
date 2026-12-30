@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.content.Context;
 import android.content.res.AssetManager;
@@ -12,7 +12,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class SampleAssets {
-    private static final String TAG = "DriftSamples";
+    private static final String TAG = "AspectSamples";
     private static final String DIR_NAME = "samples";
     private static final String[] ORDER = new String[]{
             "sample_4k60_h264.mp4",

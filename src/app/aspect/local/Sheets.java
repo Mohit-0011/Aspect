@@ -1,4 +1,4 @@
-package app.drift.local;
+package app.aspect.local;
 
 import android.app.Activity;
 import android.app.Dialog;
